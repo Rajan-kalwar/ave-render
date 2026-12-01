@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="layout" content="full">
+<title>edith-sells-1969</title>
+<!-- edith-sells-1969: full 1920x1080, 30 fps, 81 frames (2.70 s). Frame 0 = raw 96.50; hard cut into article-1969-sale at 99.20.
+     Voice: "When (96.50) Edith (96.66) sold (96.94) the (97.22) company (97.38) in (97.66) 1969 (97.86)".
+     Every label starts ON its word (the user: nothing before its word) and is fully in within 0.35 s:
+     EDITH BELT pill 0.16, SOLD stamp 0.44 (lands 0.60), light sweep + year roll 0.88, 1969 locks at 1.36 (local s).
+     Photo: assets/web/files/arch-original-stand.jpg (McLean County Museum of History) -> assets/web/shots/crop-stand-sepia.jpg
+     (2000x800 crop, the reel's 'arch' sepia mix, saturation .4, contrast 1.06).
+     Year: https://www.fundinguniverse.com/company-histories/the-steak-n-shake-company-history/
+     ("1969: Edith Belt sells the 51-unit Steak n Shake chain to Longchamps, Inc.").
+     Stage = article-1969-sale (wall, checker floor, glow, bokeh); every layer ends at identity = its frame 0. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Inter+Tight:wght@900&family=Oswald:wght@600;700&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #690918; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+           background: #690918; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .es-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+  /* layer 1: wall glow + checker floor (slowest) = article-1969-sale */
+  .es-wall { position: absolute; left: -80px; top: -60px; width: 2080px; height: 1200px;
+    background: radial-gradient(1500px 940px at 50% 46%, #3a0a13 0%, #23070d 38%, #120a0c 66%, #0B0B0D 100%); }
+  .es-floorbox { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; perspective: 1000px;
+    perspective-origin: 960px 640px; }
+  .es-floor { position: absolute; left: -1540px; top: 640px; width: 5000px; height: 820px; transform-origin: 50% 0;
+    transform: rotateX(80deg);
+    background: repeating-conic-gradient(#18141a 0 25%, #0c0b0e 0 50%) 0 0 / 120px 120px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 45%, #000 100%); opacity: .9; }
+  .es-glow { position: absolute; left: -40px; top: -20px; width: 2000px; height: 1120px;
+    background: radial-gradient(closest-side, rgba(228,28,56,.30) 0%, rgba(228,28,56,.13) 55%, rgba(228,28,56,0) 100%); }
+  .es-pool { position: absolute; left: 360px; top: 810px; width: 1200px; height: 220px;
+    background: radial-gradient(closest-side, rgba(228,28,56,.24), rgba(228,28,56,0)); }
+  .es-contact { position: absolute; left: 460px; top: 868px; width: 1000px; height: 70px;
+    background: radial-gradient(closest-side, rgba(0,0,0,.62), rgba(0,0,0,0)); }
+
+  /* layer 2: the framed photo (with its pill + stamp) and the year under it */
+  #es-cam { transform-origin: 960px 540px; perspective: 2400px; perspective-origin: 960px 334px; }
+  #es-print { position: absolute; left: 490px; top: 140px; width: 940px; height: 388px; transform-origin: 50% 50%; }
+  .es-paper { position: absolute; left: 0; top: 0; width: 940px; height: 388px; background: #F2EEE8; border-radius: 6px;
+    box-shadow: 0 34px 70px rgba(0,0,0,.55), 0 8px 18px rgba(0,0,0,.35); }
+  .es-photo { position: absolute; left: 10px; top: 10px; width: 920px; height: 368px; overflow: hidden; border-radius: 2px;
+    background: #46341F; }
+  .es-photo img { display: block; width: 920px; height: 368px; }
+  .es-sweep { position: absolute; left: 0; top: -60px; width: 300px; height: 488px; opacity: 0;
+    background: linear-gradient(90deg, rgba(255,236,204,0) 0%, rgba(255,236,204,.20) 50%, rgba(255,236,204,0) 100%); }
+  .es-credit { position: absolute; right: 2px; top: 402px; font: 500 22px/22px 'Inter', sans-serif; letter-spacing: .01em;
+    color: rgba(237,239,242,.62); white-space: nowrap; }
+
+  .es-pw { position: absolute; left: -28px; top: -44px; clip-path: inset(0 100% 0 0); }
+  .es-pl { display: block; height: 100px; border: 3px solid #0F0F12; background: #0F0F12; border-radius: 8px;
+    padding: 0 30px; white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.28); }
+  .es-pt { display: block; font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 64px; line-height: 64px;
+    letter-spacing: .01em; color: #fff; padding-top: 12px; opacity: 0; text-shadow: 0 2px 6px rgba(0,0,0,.22); }
+
+  .es-stw { position: absolute; left: 746px; top: 170px; opacity: 0; transform-origin: 50% 50%; }
+  .es-stamp { display: block; position: relative; background: #E41C38; color: #fff; border-radius: 6px; white-space: nowrap;
+    font-family: 'Oswald', 'Arial Narrow', sans-serif; font-weight: 700; font-size: 116px; line-height: 1; letter-spacing: .04em;
+    padding: 23px 35px 34px 41px; }
+  .es-stamp::after { content: ""; position: absolute; inset: 11px; border: 3px solid rgba(255,255,255,.5); border-radius: 3px; }
+
+  /* odometer year: 4 wheels, pitch 360 px, tabular advance 245 px (Inter Tight 900 = .681 em), as year-roll */
+  #es-year { position: absolute; left: 470px; top: 572px; width: 980px; height: 360px; display: flex; opacity: 0;
+    --ink: #F7F6F3; }
+  .es-col { position: relative; flex: none; width: 312px; height: 360px; margin: 0 -33.5px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 10%, #000 90%, transparent 100%); }
+  .es-strip { position: absolute; left: 0; top: 0; width: 312px; }
+  .es-d { height: 360px; font: 900 360px/360px 'Inter Tight', sans-serif; font-variant-numeric: tabular-nums; text-align: center;
+    color: var(--ink); text-shadow: 0 12px 30px rgba(0,0,0,.5); }
+  #es-line { position: absolute; left: 520px; top: 904px; width: 880px; height: 7px; background: #FFFFFF; box-shadow: 0 3px 10px rgba(40,0,8,.35);
+    transform-origin: 0 50%; transform: scaleX(0); }
+  #es-src { position: absolute; left: 0; top: 930px; width: 1920px; text-align: center; font: 500 24px/24px 'Inter', sans-serif;
+    letter-spacing: .01em; color: #F4D6DA; opacity: 0; }
+
+  /* layer 3: front (fastest): soft bokeh; the vignette stays fixed (lens) */
+  .es-bok { position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,96,112,.22) 0%, rgba(255,96,112,.08) 42%, rgba(255,96,112,0) 70%); }
+  .es-vig { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none;
+    background: radial-gradient(1400px 900px at 50% 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,.42) 100%); }
+</style>
+<style id="stg-css">
+/* shared stage: graphics_src/stage/stage.css (STAGE.md) */
+.stg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none;
+  isolation: isolate; }
+.stg > i, .stg > div, .stg-cold > i { position: absolute; left: -80px; top: -60px; width: 2080px; height: 1200px;
+  display: block; }
+.stg-cold > i { left: 0; top: 0; }
+
+/* 1. the field: true brand red lit from the top-centre, falling to deep crimson (hue stays ~350, never brown) */
+.stg-field {
+  background: radial-gradient(1750px 1180px at 50% 36%,
+    #E0213C 0%, #D11A35 22%, #BC142D 44%, #A01025 64%, #840C1E 82%, #690918 100%); }
+
+/* 2. soft key light behind the content (brand-tinted, alpha <= .30; moved by stgDrive) */
+.stg-light {
+  background: radial-gradient(900px 520px at 50% 38%,
+    rgba(255,86,108,.22) 0%, rgba(255,72,96,.08) 50%, rgba(255,72,96,0) 78%); will-change: transform; }
+
+/* 3. the restaurant checker, tone-on-tone (90 px squares; a square corner sits on the frame centre),
+      ~22 % strength in the calm centre, full (still only ~8 % darker) at the edges */
+.stg-check {
+  background: repeating-conic-gradient(rgba(64,0,14,.08) 0 25%, rgba(64,0,14,0) 0 50%) 50px 60px / 180px 180px;
+  -webkit-mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%);
+          mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%); }
+
+/* 4. shade: the top edge and the lower third settle deeper, so the light sits behind the content */
+.stg-shade {
+  background: linear-gradient(180deg, rgba(48,0,10,.24) 0%, rgba(48,0,10,0) 22%, rgba(48,0,10,0) 56%,
+    rgba(48,0,10,.20) 80%, rgba(48,0,10,.32) 100%); }
+
+/* 5. cold variant (the world drains to grey; opacity 0..1 set by setTime). Charcoal #1b1d22 family, grey checker */
+.stg-cold { opacity: 0; }
+.stg-field-c {
+  background: radial-gradient(1750px 1180px at 50% 36%,
+    #2D2F35 0%, #25272C 24%, #1D1E23 46%, #16171B 68%, #101114 86%, #0C0D0F 100%); }
+.stg-light-c {
+  background: radial-gradient(900px 520px at 50% 38%, rgba(200,208,220,.07) 0%, rgba(200,208,220,0) 72%); }
+.stg-check-c {
+  background: repeating-conic-gradient(rgba(255,255,255,.026) 0 25%, rgba(255,255,255,0) 0 50%) 50px 60px / 180px 180px;
+  -webkit-mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%);
+          mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%); }
+
+/* 6. fine film grain (static texture; overlay keeps the hue) */
+.stg-grain { opacity: .10; mix-blend-mode: overlay; background-size: 240px 240px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 .6 .6 0 -.4 .6 .6 .6 0 -.4 .6 .6 .6 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+
+/* 7. edge vignette in deep crimson-black (works over the cold variant too) */
+.stg-vig {
+  background: radial-gradient(1560px 1000px at 50% 44%, rgba(26,0,6,0) 50%, rgba(26,0,6,.30) 78%,
+    rgba(26,0,6,.55) 100%); }
+.es-wall, .es-floorbox, .es-glow, .es-pool, .es-contact, .es-bok, .es-vig { display: none !important; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="es-defs">
+  <filter id="es-b0" x="-4%" y="-3%" width="108%" height="106%"><feGaussianBlur id="es-g0" stdDeviation="0 0"/></filter>
+  <filter id="es-b1" x="-4%" y="-3%" width="108%" height="106%"><feGaussianBlur id="es-g1" stdDeviation="0 0"/></filter>
+  <filter id="es-b2" x="-4%" y="-3%" width="108%" height="106%"><feGaussianBlur id="es-g2" stdDeviation="0 0"/></filter>
+  <filter id="es-b3" x="-4%" y="-3%" width="108%" height="106%"><feGaussianBlur id="es-g3" stdDeviation="0 0"/></filter>
+</defs></svg>
+<div id="stage">
+  <div class="es-layer" id="es-bg">
+    <div class="stg" id="stg"><i class="stg-field"></i><i class="stg-light" id="stg-light"></i><i class="stg-check" id="stg-check"></i><i class="stg-shade"></i><i class="stg-grain"></i><i class="stg-vig"></i></div>
+    <div class="es-wall"></div>
+    <div class="es-floorbox"><div class="es-floor"></div></div>
+    <div class="es-glow"></div>
+    <div class="es-pool"></div>
+    <div class="es-contact"></div>
+  </div>
+
+  <div class="es-layer" id="es-cam">
+    <div id="es-print">
+      <div class="es-paper"></div>
+      <div class="es-photo">
+        <img id="es-img" src="../../assets/1ffaa45820d1.jpg" alt="">
+        <div class="es-sweep" id="es-sweep"></div>
+      </div>
+      <div class="es-credit">Photo: McLean County Museum of History</div>
+      <div class="es-pw" id="es-pw"><div class="es-pl"><span class="es-pt" id="es-pt">EDITH BELT</span></div></div>
+      <div class="es-stw" id="es-stw"><div class="es-stamp">SOLD</div></div>
+    </div>
+
+    <div id="es-year">
+      <div class="es-col"><div class="es-strip"><div class="es-d">0</div><div class="es-d">1</div><div class="es-d">2</div><div class="es-d">3</div><div class="es-d">4</div><div class="es-d">5</div><div class="es-d">6</div><div class="es-d">7</div><div class="es-d">8</div><div class="es-d">9</div><div class="es-d">0</div></div></div>
+      <div class="es-col"><div class="es-strip"><div class="es-d">0</div><div class="es-d">1</div><div class="es-d">2</div><div class="es-d">3</div><div class="es-d">4</div><div class="es-d">5</div><div class="es-d">6</div><div class="es-d">7</div><div class="es-d">8</div><div class="es-d">9</div><div class="es-d">0</div></div></div>
+      <div class="es-col"><div class="es-strip"><div class="es-d">0</div><div class="es-d">1</div><div class="es-d">2</div><div class="es-d">3</div><div class="es-d">4</div><div class="es-d">5</div><div class="es-d">6</div><div class="es-d">7</div><div class="es-d">8</div><div class="es-d">9</div><div class="es-d">0</div></div></div>
+      <div class="es-col"><div class="es-strip"><div class="es-d">0</div><div class="es-d">1</div><div class="es-d">2</div><div class="es-d">3</div><div class="es-d">4</div><div class="es-d">5</div><div class="es-d">6</div><div class="es-d">7</div><div class="es-d">8</div><div class="es-d">9</div><div class="es-d">0</div></div></div>
+    </div>
+    <div id="es-line"></div>
+    <div id="es-src">Source: FundingUniverse</div>
+  </div>
+
+  <div class="es-layer" id="es-front">
+    <div class="es-bok" style="left:-40px;top:620px;width:200px;height:200px"></div>
+    <div class="es-bok" style="left:1810px;top:16px;width:124px;height:124px"></div>
+    <div class="es-bok" style="left:1700px;top:840px;width:230px;height:230px"></div>
+    <div class="es-bok" style="left:60px;top:880px;width:170px;height:170px"></div>
+    <div class="es-bok" style="left:1590px;top:10px;width:84px;height:84px"></div>
+    <div class="es-bok" style="left:270px;top:16px;width:72px;height:72px"></div>
+    <div class="es-bok" style="left:1830px;top:520px;width:104px;height:104px"></div>
+  </div>
+  <div class="es-vig"></div>
+</div>
+
+<script>
+(() => {
+  const DUR = 2.70, FPS = 30;            // raw 96.50 -> 99.20
+  const PT = [0.16, 0.44, 0.88, 1.36];   // local s: "Edith" 96.66, "sold" 96.94, "company" 97.38, "1969" 97.86
+  const PITCH = 360;
+
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), bg = $('es-bg'), cam = $('es-cam'), front = $('es-front');
+  const print = $('es-print'), pw = $('es-pw'), pt = $('es-pt'), stw = $('es-stw'), sweep = $('es-sweep');
+  const year = $('es-year'), line = $('es-line'), src = $('es-src');
+  const strips = [...document.querySelectorAll('.es-strip')], blurs = [0, 1, 2, 3].map(i => $('es-g' + i));
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  function bez(x1, y1, x2, y2) {           // CSS cubic-bezier as a function of x
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sx = u => ((ax * u + bx) * u + cx) * u, sy = u => ((ay * u + by) * u + cy) * u;
+    return x => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let lo = 0, hi = 1, u = x;
+      for (let i = 0; i < 40; i++) { const v = sx(u); if (Math.abs(v - x) < 1e-7) break; if (v < x) lo = u; else hi = u; u = (lo + hi) / 2; }
+      return sy(u);
+    };
+  }
+  const eIO = bez(.65, 0, .35, 1);         // moves
+  const eOut = bez(.2, .8, .2, 1);         // arrivals
+
+  function fit() { const s = Math.min(innerWidth / 1920, innerHeight / 1080) || 1; stage.style.transform = `scale(${s})`; }
+  addEventListener('resize', fit);
+  fit();
+
+  // velocity smear (<= 5 px) along the direction of travel
+  const NS = 'http://www.w3.org/2000/svg', defs = $('es-defs'), FL = {};
+  function smear(el, bx, by) {
+    bx = Math.min(5, Math.abs(bx)); by = Math.min(5, Math.abs(by));
+    if (bx < .3 && by < .3) { el.style.filter = ''; return; }
+    let g = FL[el.id];
+    if (!g) {
+      const f = document.createElementNS(NS, 'filter'); f.setAttribute('id', 'mb-' + el.id);
+      [['x', '-30%'], ['y', '-60%'], ['width', '160%'], ['height', '220%'], ['color-interpolation-filters', 'sRGB']].forEach(([k, v]) => f.setAttribute(k, v));
+      g = document.createElementNS(NS, 'feGaussianBlur'); g.setAttribute('stdDeviation', '0 0'); f.appendChild(g); defs.appendChild(f); FL[el.id] = g;
+    }
+    g.setAttribute('stdDeviation', (bx / 2).toFixed(2) + ' ' + (by / 2).toFixed(2)); el.style.filter = 'url(#mb-' + el.id + ')';
+  }
+
+  // camera: the same drift as article-1969-sale, run up to its start: q -1 -> 0, so every layer ends at identity
+  const camS = t => eIO(clamp((t + 0.3) / 3.25));
+  const camP = t => (camS(t) - camS(0)) / (camS(DUR) - camS(0));
+
+  // one small jolt of the print when the stamp lands
+  function shake(t, a, d, amp, hz) {
+    const u = t - a; if (u <= 0 || u >= d) return [0, 0];
+    const e = amp * Math.pow(1 - u / d, 2);
+    return [e * Math.sin(2 * Math.PI * hz * u), e * .55 * Math.sin(2 * Math.PI * hz * .77 * u + .6)];
+  }
+
+  // kin pill: wipes open from its left edge, text slides in
+  function pill(t, a, d) {
+    const bw = pw.offsetWidth, pad = 24, f = eOut(seg(t, a, a + d)), r = (bw + pad) * f;
+    pw.style.clipPath = `inset(${-pad}px ${(bw - r).toFixed(1)}px ${-pad}px ${(-pad * clamp(r / 60)).toFixed(1)}px)`;
+    const X = u => lerp(-28, 0, eOut(seg(u, a, a + d))), xx = X(t), v = xx - X(t - 1 / FPS);
+    pw.style.transform = `translate3d(${xx.toFixed(2)}px,0,0)`; smear(pw, v * .5, 0);
+    const p = seg(t, a + d * .2, a + d * .85);
+    pt.style.opacity = p.toFixed(3);
+    pt.style.transform = `translate3d(${lerp(-16, 0, eOut(p)).toFixed(2)}px,0,0)`;
+  }
+
+  // kin stamp: drops from large onto its place at an angle, shadow tightens on contact
+  function stamp(t, a, d, r0, r1, s0) {
+    const b = stw.firstElementChild, P = u => eIO(seg(u, a, a + d)), K = u => lerp(s0, 1, P(u));
+    const p = P(t), k = K(t), dv = Math.abs(k - K(t - 1 / FPS)) * stw.offsetWidth * .5;
+    stw.style.transform = `translate(-50%,-50%) rotate(${lerp(r0, r1, p).toFixed(2)}deg) scale(${k.toFixed(4)})`;
+    stw.style.opacity = seg(t, a, a + d * .45).toFixed(3);
+    b.style.boxShadow = `0 ${lerp(30, 8, p).toFixed(1)}px ${lerp(60, 20, p).toFixed(1)}px rgba(0,0,0,${lerp(.2, .42, p).toFixed(3)})`;
+    smear(stw, dv * .5, dv * .5);
+  }
+
+  // odometer (year-roll): wheel i (10^i place) = continuous position, digit = position mod 10
+  function wheel(Y, i) {
+    if (i === 0) return Y;
+    const m = Math.pow(10, i), r = ((Y % m) + m) % m;
+    return Math.floor(Y / m) + Math.max(0, r - (m - 1));
+  }
+  // rolls up from 1934 on "company" and locks on 1969 exactly on "1969": a firm ease-out, so the last
+  // frame before the word is still mid-roll (no readable 1969 early) and the frame after it is sharp
+  const yearAt = t => 1934 + 35 * (1 - Math.pow(1 - seg(t, PT[2], PT[3]), 1.5));
+  const INK0 = [190, 194, 200], INK1 = [247, 246, 243];
+
+  const stgL = document.getElementById('stg-light'), stgC = document.getElementById('stg-check');
+  function stgDrive(t) {                     // shared stage: one slow drift (20 s one way), never loops
+    const x = Math.min(Math.max(t / 20, 0), 1), k = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    stgL.style.transform = `translate3d(${(-30 + 60 * k).toFixed(2)}px, ${(8 * k).toFixed(2)}px, 0)`;
+    stgC.style.backgroundPosition = `${(50 + 16 * k).toFixed(2)}px ${(60 - 8 * k).toFixed(2)}px`;
+  }
+  function draw(t) {
+    stgDrive(t);
+    t = clamp(t, 0, DUR);
+
+    // camera + parallax (bg slower, front faster)
+    const q = camP(t) - 1;
+    cam.style.transform = `translate(${(-6 * q).toFixed(2)}px, ${(-8 * q).toFixed(2)}px) scale(${(1 + 0.016 * q).toFixed(5)})`;
+    bg.style.transform = `translate(${(-8 * q).toFixed(2)}px, ${(-4 * q).toFixed(2)}px) scale(${(1 + 0.006 * q).toFixed(5)})`;
+    front.style.transform = `translate(${(-40 * q).toFixed(2)}px, ${(-20 * q).toFixed(2)}px)`;
+
+    // the print: settles from a slight tilt from frame 0; one small jolt when the stamp lands
+    const s = 1 - Math.pow(1 - clamp((t + 0.3) / 1.5), 3);
+    const sh = shake(t, PT[1] + 0.16, 0.30, 6, 13);
+    print.style.transform = `translate(${sh[0].toFixed(2)}px, ${(lerp(10, 0, s) + sh[1]).toFixed(2)}px) ` +
+      `rotateX(${lerp(6, 0.6, s).toFixed(3)}deg) rotateY(${lerp(-5, -0.6, s).toFixed(3)}deg)`;
+
+    // "Edith": name pill;  "sold": stamp
+    pill(t, PT[0], 0.30);
+    stamp(t, PT[1], 0.16, -13, -7, 1.6);
+
+    // "company": a soft warm light passes over the photo
+    const w = eIO(seg(t, PT[2], PT[2] + 0.62));
+    sweep.style.opacity = (w > 0 && w < 1) ? '1' : '0';
+    sweep.style.transform = `translateX(${lerp(-380, 1000, w).toFixed(1)}px) skewX(-18deg)`;
+
+    // the year: rises in on "company" already rolling, locks + brightens on "1969"
+    const R = u => 24 * (1 - eOut(seg(u, PT[2], PT[2] + 0.34)));
+    const ry = R(t), rv = ry - R(t - 1 / FPS);
+    year.style.opacity = eOut(seg(t, PT[2], PT[2] + 0.18)).toFixed(3);
+    year.style.transform = `translate3d(0,${ry.toFixed(2)}px,0)`;
+    smear(year, 0, rv * .5);
+    const lit = eOut(seg(t, PT[3], PT[3] + 0.22));
+    year.style.setProperty('--ink', `rgb(${INK0.map((c, i) => Math.round(lerp(c, INK1[i], lit))).join(',')})`);
+    const Y = yearAt(t), Yp = yearAt(t - 1 / 60);   // half-frame shutter for the motion blur
+    for (let c = 0; c < 4; c++) {
+      const i = 3 - c, p = wheel(Y, i), pp = wheel(Yp, i), d = ((p % 10) + 10) % 10;
+      strips[c].style.transform = `translate3d(0,${(-d * PITCH).toFixed(2)}px,0)`;
+      const sg = Math.min(24, Math.abs(p - pp) * PITCH * 2 * 0.035);
+      if (sg > 0.25) { blurs[c].setAttribute('stdDeviation', `0 ${sg.toFixed(2)}`); strips[c].style.filter = `url(#es-b${c})`; }
+      else strips[c].style.filter = 'none';
+    }
+    line.style.transform = `scaleX(${eOut(seg(t, PT[3], PT[3] + 0.30)).toFixed(4)})`;
+    src.style.opacity = eOut(seg(t, PT[3] + 0.04, PT[3] + 0.34)).toFixed(3);
+  }
+
+  let driven = false;
+  window.setTime = t => { driven = true; draw(t); };
+  draw(0);
+
+  const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
+  const FONTS = ["900 360px 'Inter Tight'", '700 64px Oswald', '700 116px Oswald', '500 24px Inter'];
+  const fontsIn = () => new Promise(res => {
+    const t0 = performance.now();
+    const tick = () => Promise.all(FONTS.map(f => document.fonts.load(f))).then(() => document.fonts.ready).then(() => {
+      if (FONTS.every(f => document.fonts.check(f)) || performance.now() - t0 > 10000) res(); else setTimeout(tick, 60);
+    }, () => res());
+    tick();
+  });
+  window.renderReady = loaded
+    .then(() => $('es-img').decode().catch(() => {}))
+    .then(fontsIn)
+    .then(() => { draw(0); });
+
+  // opened directly in a browser: loop by itself
+  window.renderReady.then(() => {
+    let t0 = null;
+    const loop = now => {
+      if (driven) return;
+      if (t0 === null) t0 = now;
+      draw(((now - t0) / 1000) % (DUR + 0.8));
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>

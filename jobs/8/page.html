@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="layout" content="full">
+<title>slogan-callback</title>
+<!-- slogan-callback: "Hold on to that slogan. It's the whole story." Full 1920x1080, 3.42 s (103 frames), t = 0 at raw 84.58.
+     Real photo (Route 66 Steak 'n Shake, northeast corner, Wikimedia Commons) pushes toward its round slogan badge from frame 0.
+     Red marker sweeps "IN SIGHT, IT MUST BE RIGHT" 0.56 -> 0.90 (raw 85.14) | "THE WHOLE STORY" rises 1.34 -> 1.69 (raw 85.92).
+     Grade = reel 'vintage' (sat .85, contrast 1.05) + a little warmth, grain + slight flicker; type = kin-* (Oswald 700). -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@500&display=block">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0B0B0D}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:#0B0B0D;
+  font-family:'Oswald','Arial Narrow',sans-serif;color:#F5F6F8;-webkit-font-smoothing:antialiased;font-kerning:normal}
+.sc-layer{position:absolute;left:0;top:0;width:1920px;height:1080px}
+.sc-svg{position:absolute;width:0;height:0}
+
+/* layer 1: the real photo, graded like the reel's colour footage, with film grain + flicker */
+#sc-photo{overflow:hidden}
+#sc-img{position:absolute;left:0;top:0;width:3000px;height:1688px;transform-origin:0 0;
+  filter:sepia(.22) saturate(.85) contrast(1.05) brightness(.96)}
+#sc-flick{background:#1A1108;opacity:0}
+#sc-grain{position:absolute;left:-256px;top:-256px;width:2432px;height:1592px;background-size:256px 256px;mix-blend-mode:overlay;opacity:.14}
+/* type bed: dark bottom gradient + vignette (fixed) */
+.sc-shade{background:linear-gradient(to bottom,rgba(5,6,10,0) 42%,rgba(5,6,10,.6) 58%,rgba(5,6,10,.88) 76%,rgba(5,6,10,.93) 100%)}
+.sc-vig{background:radial-gradient(1500px 950px at 50% 42%,rgba(0,0,0,0) 58%,rgba(0,0,0,.45) 100%)}
+
+/* layer 2: the slogan on a red marker + the verdict */
+#sc-mk{position:absolute;left:0;top:0;width:0;height:100px;background:linear-gradient(180deg,rgba(255,222,0,.94) 0%,rgba(255,214,0,.97) 100%);opacity:0;
+  border-radius:12px 18px 14px 10px / 14px 12px 16px 12px;transform:rotate(-0.5deg);transform-origin:0 50%;
+  box-shadow:0 6px 18px rgba(0,0,0,.28)}
+#sc-slw{position:absolute;left:0;top:0;white-space:nowrap;line-height:1;clip-path:inset(-40px 100% -40px -40px)}
+#sc-sl{display:block;font-weight:700;font-size:84px;line-height:1;letter-spacing:.02em;color:#141414;white-space:nowrap;
+  text-shadow:none}
+.sc-mask{position:absolute;left:0;top:0;font-size:150px;line-height:1;white-space:nowrap;clip-path:inset(-80px -140px -.16em -80px)}
+.sc-big{display:block;font-weight:700;line-height:1;letter-spacing:.01em;white-space:nowrap;opacity:0;color:#F5F6F8;
+  text-shadow:0 2px 8px rgba(0,0,0,.5)}
+#sc-credit{position:absolute;right:48px;top:1022px;font:500 22px/26px 'Inter',sans-serif;color:rgba(255,255,255,.75);
+  text-shadow:0 1px 1px rgba(0,0,0,.7);white-space:nowrap}
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg class="sc-svg" aria-hidden="true"><defs id="sc-defs"></defs></svg>
+  <div class="sc-layer" id="sc-photo">
+    <img id="sc-img" src="../../assets/92d897a69f36.jpg" alt="">
+    <div class="sc-layer" id="sc-flick"></div>
+    <div id="sc-grain"></div>
+  </div>
+  <div class="sc-layer sc-shade"></div>
+  <div class="sc-layer sc-vig"></div>
+  <div class="sc-layer" id="sc-type">
+    <div id="sc-mk"></div>
+    <div id="sc-slw"><span id="sc-sl">IN SIGHT, IT MUST BE RIGHT</span></div>
+    <div class="sc-mask" id="sc-m2"><span class="sc-big" id="sc-l2">THE WHOLE STORY</span></div>
+  </div>
+  <div id="sc-credit">Wikimedia Commons</div>
+</div>
+<script>
+(function(){
+const DUR=3.42, FPS=30, W=1920, H=1080;
+const P1=0.56, P2=1.34, IN=0.35, SW=0.34;   // word starts (local s); marker sweep 0.56 -> 0.90, verdict 1.34 -> 1.69
+const BX=1695, BY=653;                       // the round slogan badge in the photo (source px)
+const MY=628, CX=960;                        // marker top, type centre line
+const $=id=>document.getElementById(id), stage=$('stage');
+function fit(){const s=Math.min(innerWidth/W,innerHeight/H)||1;stage.style.transform='scale('+s+')';}
+addEventListener('resize',fit);fit();
+
+function bez(x1,y1,x2,y2){const cx=3*x1,bx=3*(x2-x1)-cx,ax=1-cx-bx,cy=3*y1,by=3*(y2-y1)-cy,ay=1-cy-by;
+  const X=s=>((ax*s+bx)*s+cx)*s,Y=s=>((ay*s+by)*s+cy)*s;
+  return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,s=x;
+    for(let i=0;i<26;i++){const v=X(s);if(Math.abs(v-x)<1e-6)break;if(v<x)lo=s;else hi=s;s=(lo+hi)/2;}return Y(s);};}
+const eOut=bez(.2,.8,.2,1),eIO=bez(.65,0,.35,1);
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(t,a,b)=>cl((t-a)/(b-a)),lerp=(a,b,p)=>a+(b-a)*p;
+const NS='http://www.w3.org/2000/svg',defs=$('sc-defs'),FL={};
+function blur(el,bx,by){bx=Math.min(5,Math.abs(bx));by=Math.min(5,Math.abs(by));
+  if(bx<.3&&by<.3){el.style.filter='';return;}
+  let g=FL[el.id];
+  if(!g){const f=document.createElementNS(NS,'filter');f.setAttribute('id','mb-'+el.id);
+    [['x','-30%'],['y','-60%'],['width','160%'],['height','220%'],['color-interpolation-filters','sRGB']].forEach(([k,v])=>f.setAttribute(k,v));
+    g=document.createElementNS(NS,'feGaussianBlur');g.setAttribute('stdDeviation','0 0');f.appendChild(g);defs.appendChild(f);FL[el.id]=g;}
+  g.setAttribute('stdDeviation',(bx/2).toFixed(2)+' '+(by/2).toFixed(2));el.style.filter='url(#mb-'+el.id+')';}
+
+function hash(n,s){let x=Math.imul(n|0,374761393)^Math.imul((s|0)+1,668265263);x=Math.imul(x^(x>>>13),1274126177);x^=x>>>16;return (x>>>0)/4294967296;}
+function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296;};}
+function makeGrain(seed){const c=document.createElement('canvas');c.width=c.height=256;
+  const g=c.getContext('2d'),im=g.createImageData(256,256),r=mulberry32(seed);
+  for(let i=0;i<256*256;i++){const v=(r()+r()+r())/3,n=Math.max(0,Math.min(255,Math.round(128+(v-0.5)*420)));
+    im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=n;im.data[i*4+3]=255;}
+  g.putImageData(im,0,0);return c.toDataURL('image/png');}
+const gURL=makeGrain(1962);$('sc-grain').style.backgroundImage='url('+gURL+')';
+
+const img=$('sc-img'),flick=$('sc-flick'),grain=$('sc-grain'),type=$('sc-type'),mk=$('sc-mk'),slw=$('sc-slw');
+let S2=150,D2=S2*1.18,MW=1400,MX=260,TX=300,TW=1330;
+
+// measure the type, centre it on the frame, put the caps in the middle of the marker band
+function layout(){
+  const c=document.createElement('canvas').getContext('2d');
+  const met=(txt,px)=>{c.font='700 '+px+'px Oswald';const m=c.measureText(txt),a=m.fontBoundingBoxAscent,d=m.fontBoundingBoxDescent;
+    const base=(px-(a+d))/2+a;return {base,capH:m.actualBoundingBoxAscent,capTop:base-m.actualBoundingBoxAscent};};
+  const S1=parseFloat(getComputedStyle($('sc-sl')).fontSize);
+  TW=$('sc-sl').offsetWidth;const m1=met('IN SIGHT, IT MUST BE RIGHT',S1);
+  const padX=Math.round(S1*0.42),mh=Math.round(m1.capH+S1*0.44);
+  MW=TW+2*padX;MX=Math.round(CX-MW/2);TX=MX+padX;
+  mk.style.left=MX+'px';mk.style.top=MY+'px';mk.style.height=mh+'px';
+  slw.style.left=TX+'px';slw.style.top=Math.round(MY+(mh-m1.capH)/2-m1.capTop)+'px';
+  const m2=$('sc-m2'),l2=$('sc-l2');
+  m2.style.fontSize='100px';const w100=l2.offsetWidth;
+  S2=Math.min(150,Math.floor(1500/w100*100));D2=S2*1.18;m2.style.fontSize=S2+'px';
+  const m3=met('THE WHOLE STORY',S2);
+  m2.style.left=Math.round(CX-l2.offsetWidth/2)+'px';
+  m2.style.top=Math.round(MY+mh+46-m3.capTop)+'px';
+}
+
+function rise(id,t,a,d){const el=$(id);
+  const y=u=>D2*(1-eOut(seg(u,a,a+d))),yy=y(t),v=yy-y(t-1/FPS);
+  el.style.transform='translate3d(0,'+yy.toFixed(2)+'px,0)';
+  el.style.opacity=seg(t,a,a+d*.5).toFixed(3);blur(el,0,v*.5);}
+
+const sweep=t=>eIO(seg(t,P1,P1+SW));
+
+function draw(tIn){
+  const t=cl(tIn,0,DUR),f=Math.round(t*FPS),u=t/DUR,P=0.5*u+0.5*eIO(u);
+  // the photo pushes toward its slogan badge the whole time (moving from frame 0)
+  const Z=lerp(1.30,1.58,P),RX=900,RY=lerp(440,420,P);
+  img.style.transform='translate3d('+(RX-Z*BX).toFixed(2)+'px,'+(RY-Z*BY).toFixed(2)+'px,0) scale('+Z.toFixed(5)+')';
+  type.style.transform='translate3d('+(-6*P).toFixed(2)+'px,'+(-4*P).toFixed(2)+'px,0)';
+  // "slogan": the red marker paints the slogan in, left -> right, soft leading edge while it moves
+  const k=sweep(t),v=(sweep(t+0.01)-sweep(t-0.01))/0.02*MW/FPS,feather=Math.min(14,v*0.35),w=k*MW;
+  mk.style.width=w.toFixed(1)+'px';mk.style.opacity=w>0.5?1:0;
+  mk.style.webkitMaskImage=(feather>0.5&&k<1)?'linear-gradient(to left,transparent 0,#000 '+feather.toFixed(1)+'px)':'none';
+  const shown=MX+w-TX-8;                      // text revealed just behind the marker's edge
+  slw.style.clipPath='inset(-40px '+Math.max(-40,TW-shown).toFixed(1)+'px -40px -40px)';
+  slw.style.visibility=shown>0?'visible':'hidden';
+  // "It's the whole story": the verdict rises out of its mask
+  rise('sc-l2',t,P2,IN);
+  // film
+  grain.style.transform='translate3d('+(-Math.floor(hash(f,21)*256))+'px,'+(-Math.floor(hash(f,22)*256))+'px,0)';
+  flick.style.opacity=(0.008+0.03*hash(f,31)).toFixed(3);
+}
+
+let driven=false;
+function fonts(){return Promise.all(['700 100px Oswald','500 22px Inter'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready);}
+const loaded=new Promise(r=>document.readyState==='complete'?r():addEventListener('load',r));
+const gImg=new Image();gImg.src=gURL;
+draw(0);
+window.renderReady=loaded
+  .then(()=>Promise.all([fonts().catch(()=>{}),gImg.decode().catch(()=>{}),img.decode().catch(()=>{})]))
+  .then(()=>{layout();draw(0);return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));});
+window.setTime=t=>{driven=true;draw(t);};
+let t0=null;
+function loop(ts){if(driven)return;if(t0===null)t0=ts;draw(Math.min(((ts-t0)/1000)%(DUR+0.8),DUR));requestAnimationFrame(loop);}
+window.renderReady.then(()=>setTimeout(()=>{if(!driven)requestAnimationFrame(loop);},400));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="layout" content="full">
+<title>split-1934-2025</title>
+<!-- Steak 'n Shake, then vs now (P-compare). Raw 441.58-456.58 s (15.0 s, 30 fps, local t = raw - 441.58).
+     LEFT 1934 = Recollection Road, "STEAK 'N SHAKE - Life in America" (assets/web/clips/clip-grind.mp4, ss 0.4,
+     vintage look); RIGHT 2025 = Steak 'n Shake, "100% Beef Tallow Fries v2" (assets/web/clips/food-tallow-fries-v2.mp4,
+     ss 0.25, modern look). JPG sequences (ffmpeg, 30 fps, last frame held with live grain) in
+     ../assets/seq/split-1934-2025. Stage: graphics_src/stage/STAGE.md. Storyboard:
+     graphics_src/concepts/split-1934-2025/storyboard.txt -->
+<link rel="ave-asset" id="sp-seq-grind" href="../../assets/041ed37acae7">
+<link rel="ave-asset" id="sp-seq-fries" href="../../assets/207ac4852eaf">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600&family=Inter:wght@500&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #690918; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+           background: #690918; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .sp-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 960px 540px; }
+
+  /* framed real-footage panels (STAGE.md 3: white keyline on the field, crimson lift shadow; no glow) */
+  .sp-panel { position: absolute; left: 0; top: 0; border: 3px solid rgba(255,255,255,.55); border-radius: 6px;
+    box-shadow: 0 34px 70px rgba(20,0,5,.30), 0 10px 24px rgba(20,0,5,.30); }
+  .sp-media { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: hidden; border-radius: 3px;
+    background: #2A0710; }
+  .sp-media img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* year tags: #0F0F12 box, white Oswald (STAGE.md 3) */
+  .sp-tag { position: absolute; left: 0; top: 0; padding: 7px 22px 9px; border-radius: 6px; background: #0F0F12;
+    color: #FFFFFF; font: 600 64px/1 'Oswald', sans-serif; letter-spacing: .03em; white-space: nowrap;
+    box-shadow: 0 12px 26px rgba(20,0,5,.40); }
+  .sp-cred { position: absolute; left: 0; top: 0; font: 500 26px/1 'Inter', sans-serif; color: #F4D6DA;
+    letter-spacing: .01em; white-space: nowrap; text-shadow: 0 2px 8px rgba(40,0,8,.35); }
+</style>
+<style id="stg-css">
+/* shared stage: graphics_src/stage/stage.css (STAGE.md) */
+.stg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none;
+  isolation: isolate; }
+.stg > i, .stg > div, .stg-cold > i { position: absolute; left: -80px; top: -60px; width: 2080px; height: 1200px;
+  display: block; }
+.stg-cold > i { left: 0; top: 0; }
+.stg-field {
+  background: radial-gradient(1750px 1180px at 50% 36%,
+    #E0213C 0%, #D11A35 22%, #BC142D 44%, #A01025 64%, #840C1E 82%, #690918 100%); }
+.stg-light {
+  background: radial-gradient(900px 520px at 50% 38%,
+    rgba(255,86,108,.22) 0%, rgba(255,72,96,.08) 50%, rgba(255,72,96,0) 78%); will-change: transform; }
+.stg-check {
+  background: repeating-conic-gradient(rgba(64,0,14,.08) 0 25%, rgba(64,0,14,0) 0 50%) 50px 60px / 180px 180px;
+  -webkit-mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%);
+          mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%); }
+.stg-shade {
+  background: linear-gradient(180deg, rgba(48,0,10,.24) 0%, rgba(48,0,10,0) 22%, rgba(48,0,10,0) 56%,
+    rgba(48,0,10,.20) 80%, rgba(48,0,10,.32) 100%); }
+.stg-grain { opacity: .10; mix-blend-mode: overlay; background-size: 240px 240px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 .6 .6 0 -.4 .6 .6 .6 0 -.4 .6 .6 .6 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.stg-vig {
+  background: radial-gradient(1560px 1000px at 50% 44%, rgba(26,0,6,0) 50%, rgba(26,0,6,.30) 78%,
+    rgba(26,0,6,.55) 100%); }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@500;600&display=block">
+<style id="rf-css">
+/* REFSTYLE (scan/REFSTYLE.md), graphics_src/stage/apply_ref.py */
+html, body, #stage { background: #1a0508 !important; }
+.stg-field { background: radial-gradient(1400px 900px at 50% 42%, #5c1018 0%, #3a0a10 45%, #1a0508 100%); }
+.stg-light { background: radial-gradient(900px 560px at 50% 40%, rgba(150,28,44,.20) 0%, rgba(150,28,44,.06) 50%, rgba(150,28,44,0) 78%); }
+.stg-check { background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/64px 64px,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/64px 64px;
+  -webkit-mask-image: radial-gradient(1150px 720px at 50% 45%, #000 35%, rgba(0,0,0,.35) 75%, transparent 100%);
+          mask-image: radial-gradient(1150px 720px at 50% 45%, #000 35%, rgba(0,0,0,.35) 75%, transparent 100%); }
+.stg-shade { background: none; }
+.stg-grain { opacity: .06; }
+.stg-vig { background: radial-gradient(1500px 980px at 50% 46%, rgba(8,0,2,0) 48%, rgba(8,0,2,.38) 78%, rgba(8,0,2,.70) 100%); }
+.rf-cred { position: absolute; left: 0; bottom: 30px; width: 1920px; text-align: center; z-index: 60; pointer-events: none;
+  font: 500 18px/1 'Inter', sans-serif; letter-spacing: .02em; color: rgba(245,241,234,.5); white-space: nowrap; }
+.sp-panel { border: 4px solid #F2B632 !important; }
+.sp-tag { box-shadow: inset 6px 0 0 #F2B632, 0 6px 18px rgba(8,0,2,.40) !important; }
+.sp-tag { font-weight: 700 !important; color: #F5F1EA !important; }
+.sp-cred { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="sp-layer" id="sp-bg">
+    <div class="stg" id="stg"><i class="stg-field"></i><i class="stg-light" id="stg-light"></i><i class="stg-check" id="stg-check"></i><i class="stg-shade"></i><i class="stg-grain"></i><i class="stg-vig"></i></div>
+  </div>
+  <div class="sp-layer" id="sp-cam">
+    <div class="sp-panel" id="sp-pL"><div class="sp-media"><img id="sp-vL" alt=""></div></div>
+    <div class="sp-panel" id="sp-pR"><div class="sp-media"><img id="sp-vR" alt=""></div></div>
+    <div class="sp-cred" id="sp-cL">Recollection Road / YouTube</div>
+    <div class="sp-cred" id="sp-cR">Steak 'n Shake / YouTube</div>
+  </div>
+  <div class="sp-layer" id="sp-front">
+    <div class="sp-tag" id="sp-tL">1934</div>
+    <div class="sp-tag" id="sp-tR">2025</div>
+  </div>
+  <div class="rf-cred">Footage: Recollection Road / YouTube · Steak ’n Shake / YouTube</div>
+</div>
+<script>
+(() => {
+  const DUR = 15.0, FPS = 30;
+  // local s = raw - 441.58: "1934" 442.24 -> 0.66, "see it" 446.74 -> 5.16, "2025" 447.52 -> 5.94,
+  // "fries in" 452.46 -> 10.88, "loudest place" 455.24 -> 13.66
+  const T = {
+    tag1: [0.04, 0.46],     // 1934 tag lands 0.2 s before its word
+    left: [5.05, 5.70],     // the 1934 panel glides to the left half (after "see it")
+    right: [5.20, 5.74],    // the 2025 panel slides in from the right
+    tag2: [5.34, 5.74],     // 2025 tag lands 0.2 s before its word
+    fav: [10.90, 17.0],     // slowly favour the right panel; still moving at the cut (15.0)
+    play2: 5.20,            // the 2025 footage starts playing as its panel moves
+  };
+  // panel boxes (16:9, px on the 1920x1080 stage)
+  const LA = { x: 184, y: 84, w: 1552, h: 873 }, LB = { x: 52, y: 292, w: 880, h: 495 },
+        LC = { x: 52, y: 342, w: 704, h: 396 };
+  const R0 = { x: 1960, y: 292, w: 880, h: 495 }, RB = { x: 988, y: 292, w: 880, h: 495 },
+        RC = { x: 812, y: 243, w: 1056, h: 594 };
+
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), bg = $('sp-bg'), cam = $('sp-cam'), front = $('sp-front');
+  const pL = $('sp-pL'), pR = $('sp-pR'), vL = $('sp-vL'), vR = $('sp-vR');
+  const tL = $('sp-tL'), tR = $('sp-tR'), cL = $('sp-cL'), cR = $('sp-cR');
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const mix = (A, B, k) => ({ x: lerp(A.x, B.x, k), y: lerp(A.y, B.y, k), w: lerp(A.w, B.w, k), h: lerp(A.h, B.h, k) });
+  function bez(x1, y1, x2, y2) {           // CSS cubic-bezier as a function of x
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sx = u => ((ax * u + bx) * u + cx) * u, sy = u => ((ay * u + by) * u + cy) * u;
+    return x => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let lo = 0, hi = 1, u = x;
+      for (let i = 0; i < 40; i++) { const v = sx(u); if (Math.abs(v - x) < 1e-7) break; if (v < x) lo = u; else hi = u; u = (lo + hi) / 2; }
+      return sy(u);
+    };
+  }
+  const eMove = bez(.65, 0, .35, 1);       // moves
+  const eArr = bez(.2, .8, .2, 1);         // arrivals
+
+  function fit() { stage.style.transform = `scale(${innerWidth / 1920})`; }
+  addEventListener('resize', fit);
+  fit();
+
+  const stgL = document.getElementById('stg-light'), stgC = document.getElementById('stg-check');
+  function stgDrive(t) {                     // shared stage: one slow drift (20 s one way), never loops
+    const x = Math.min(Math.max(t / 20, 0), 1), k = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    stgL.style.transform = `translate3d(${(-30 + 60 * k).toFixed(2)}px, ${(8 * k).toFixed(2)}px, 0)`;
+    stgC.style.backgroundPosition = `${(50 + 16 * k).toFixed(2)}px ${(60 - 8 * k).toFixed(2)}px`;
+  }
+
+  // ---- footage (JPG sequences, one per panel)
+  const SEQ = {
+    L: { base: $('sp-seq-grind').href.replace(/\/?$/, '/'), img: vL, cnt: 450, t0: 0, shown: -1 },
+    R: { base: $('sp-seq-fries').href.replace(/\/?$/, '/'), img: vR, cnt: 300, t0: T.play2, shown: -1 },
+  };
+  function show(s, t, list) {
+    const f = Math.min(s.cnt - 1, Math.max(0, Math.round((t - s.t0) * FPS)));
+    if (f === s.shown) return;
+    s.shown = f;
+    s.img.src = s.base + String(f).padStart(4, '0') + '.jpg';
+    list.push(s.img.decode().catch(() => console.error('frame nahi mila: ' + s.img.src)));
+  }
+
+  // ---- geometry
+  const kFav = t => eMove(seg(t, ...T.fav));
+  const rectL = t => mix(mix(LA, LB, eMove(seg(t, ...T.left))), LC, kFav(t));
+  const rectR = t => mix(mix(R0, RB, eMove(seg(t, ...T.right))), RC, kFav(t));
+  const smear = (fn, t) => {               // velocity blur, <= 5 px
+    const a = fn(t), b = fn(t - 1 / FPS);
+    const v = Math.max(Math.hypot(a.x + a.w / 2 - b.x - b.w / 2, a.y + a.h / 2 - b.y - b.h / 2), Math.abs(a.w - b.w) / 2);
+    return v > 4 ? Math.min(5, v / 14) : 0;
+  };
+  function box(el, r, blur) {
+    el.style.left = r.x.toFixed(2) + 'px';
+    el.style.top = r.y.toFixed(2) + 'px';
+    el.style.width = r.w.toFixed(2) + 'px';
+    el.style.height = r.h.toFixed(2) + 'px';
+    el.style.filter = blur ? `blur(${blur.toFixed(2)}px)` : '';
+  }
+  const push = t => eMove(clamp((t + 2.0) / (DUR + 4.0)));   // spans -2..DUR+2: never a dead stop
+
+  function render(t) {
+    stgDrive(t);
+    t = clamp(t, 0, DUR);
+    const list = [];
+    show(SEQ.L, t, list);
+    show(SEQ.R, t, list);
+
+    // camera: slow push (<= 1.6 %) with 3-layer parallax
+    const p = (push(t) - push(0)) / (push(DUR) - push(0));
+    bg.style.transform = `translate(${(-8 * p).toFixed(2)}px, ${(-4 * p).toFixed(2)}px) scale(${(1 + 0.006 * p).toFixed(5)})`;
+    cam.style.transform = `scale(${(1 + 0.012 * p).toFixed(5)})`;
+    front.style.transform = `translate(${(-4 * p).toFixed(2)}px, ${(-3 * p).toFixed(2)}px) scale(${(1 + 0.016 * p).toFixed(5)})`;
+
+    const kf = kFav(t);
+    const rL = rectL(t), rR = rectR(t), bL = smear(rectL, t), bR = smear(rectR, t);
+    box(pL, rL, bL);
+    box(pR, rR, bR);
+    const offR = rR.x >= 1925;
+    pR.style.visibility = offR ? 'hidden' : 'visible';
+
+    // the footage keeps pushing in the whole time; the old side dims as the new one takes over
+    const sL = 1.02 + 0.07 * eMove(seg(t, -3, 18)), sR = 1.02 + 0.07 * eMove(seg(t, 2.5, 19));
+    vL.style.transformOrigin = '50% 44%';
+    vL.style.transform = `scale(${sL.toFixed(5)})`;
+    vL.style.filter = kf > 0.001 ? `brightness(${(1 - 0.2 * kf).toFixed(3)}) saturate(${(1 - 0.15 * kf).toFixed(3)})` : '';
+    vR.style.transform = `scale(${sR.toFixed(5)})`;
+
+    // year tags ride the panels' top-left corners and land on their words
+    const a1 = eArr(seg(t, ...T.tag1)), a2 = eArr(seg(t, ...T.tag2));
+    tL.style.transform = `translate(${(rL.x + 30).toFixed(2)}px, ${(rL.y - 40 - 24 * (1 - a1)).toFixed(2)}px)`;
+    tL.style.opacity = a1.toFixed(3);
+    tL.style.filter = '';                 // tags stay crisp (their white keeps the frame's white point)
+    tR.style.transform = `translate(${(rR.x + 30).toFixed(2)}px, ${(rR.y - 40 - 24 * (1 - a2)).toFixed(2)}px)`;
+    tR.style.opacity = a2.toFixed(3);
+    tR.style.filter = '';
+
+    // credits: small, under each panel (left one aligned left, right one aligned right)
+    cL.style.transform = `translate(${(rL.x + 2).toFixed(2)}px, ${(rL.y + rL.h + 14).toFixed(2)}px)`;
+    cL.style.filter = bL ? `blur(${bL.toFixed(2)}px)` : '';
+    cR.style.transform = `translate(${(rR.x + rR.w - 2).toFixed(2)}px, ${(rR.y + rR.h + 14).toFixed(2)}px) translateX(-100%)`;
+    cR.style.filter = bR ? `blur(${bR.toFixed(2)}px)` : '';
+    cR.style.visibility = offR ? 'hidden' : 'visible';
+
+    return list.length ? Promise.all(list) : null;
+  }
+
+  let driven = false;
+  window.setTime = t => { driven = true; return render(t); };
+  const first = render(0);
+
+  const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
+  window.renderReady = loaded
+    .then(() => Promise.all(['600 64px Oswald', '500 26px Inter'].map(f => document.fonts.load(f))))
+    .then(() => document.fonts.ready)
+    .then(() => first);
+
+  // opened directly in a browser: loop by itself
+  window.renderReady.then(() => {
+    let t0 = null;
+    const loop = now => {
+      if (driven) return;
+      if (t0 === null) t0 = now;
+      render(((now - t0) / 1000) % (DUR + 0.8));
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>

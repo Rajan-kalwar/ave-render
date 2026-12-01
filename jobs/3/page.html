@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="layout" content="full">
+<title>article-bankruptcy</title>
+<!-- Steak 'n Shake comeback: the real Yahoo Finance / Benzinga article (13 Feb 2021) as a clean paper card.
+     Raw 7.25-11.25 s (4.0 s, local t = raw - 7.25). Marker sweeps "exploring a possible bankruptcy" raw 9.40 -> 10.20.
+     Source: https://news.yahoo.com/biglaris-steak-n-shake-could-172740350.html (assets/web/shots/article-bankruptcy.png) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,700&family=Inter:wght@500;600&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #690918; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+           background: #690918; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .ab-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+  /* layer 1: wall glow + Steak 'n Shake checker floor (slowest) */
+  .ab-wall { position: absolute; left: -80px; top: -60px; width: 2080px; height: 1200px;
+    background: radial-gradient(1500px 940px at 50% 46%, #3a0a13 0%, #23070d 38%, #120a0c 66%, #0B0B0D 100%); }
+  .ab-floorbox { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; perspective: 1000px;
+    perspective-origin: 960px 640px; }
+  .ab-floor { position: absolute; left: -1540px; top: 640px; width: 5000px; height: 820px; transform-origin: 50% 0;
+    transform: rotateX(80deg);
+    background: repeating-conic-gradient(#18141a 0 25%, #0c0b0e 0 50%) 0 0 / 120px 120px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 45%, #000 100%); opacity: .9; }
+  .ab-glow { position: absolute; left: -40px; top: -20px; width: 2000px; height: 1120px;
+    background: radial-gradient(closest-side, rgba(228,28,56,.30) 0%, rgba(228,28,56,.13) 55%, rgba(228,28,56,0) 100%); }
+  .ab-pool { position: absolute; left: 260px; top: 930px; width: 1400px; height: 220px;
+    background: radial-gradient(closest-side, rgba(228,28,56,.24), rgba(228,28,56,0)); }
+  .ab-contact { position: absolute; left: 330px; top: 968px; width: 1260px; height: 90px;
+    background: radial-gradient(closest-side, rgba(0,0,0,.72), rgba(0,0,0,0)); }
+
+  /* layer 2: the article card */
+  #ab-cam { transform-origin: 1010px 640px; perspective: 2400px; perspective-origin: 960px 540px; }
+  #ab-card { position: absolute; left: 960px; top: 540px; width: 1560px; transform-origin: 50% 50%;
+    padding: 76px 92px 66px; border-radius: 26px; overflow: hidden;
+    background: linear-gradient(180deg, #FDFBF8 0%, #F7F4EF 100%);
+    box-shadow: 0 60px 110px rgba(0,0,0,.55), 0 18px 40px rgba(0,0,0,.42); }
+  .ab-hl { font-family: 'Newsreader', serif; font-weight: 700; font-size: 76px; line-height: 1.07;
+    letter-spacing: -0.012em; color: #121215; text-wrap: balance; font-optical-sizing: auto; }
+  .ab-by { margin-top: 30px; font: 500 30px/1.2 'Inter', sans-serif; color: #7A736C; }
+  .ab-by b { font-weight: 600; color: #2A272C; }
+  .ab-rule { margin: 30px 0 32px; height: 2px; background: #E6DFD6; }
+  .ab-body { position: relative; font-family: 'Newsreader', serif; font-weight: 400; font-size: 56px; line-height: 1.36;
+    color: #232328; font-optical-sizing: auto; }
+  .ab-marks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; }
+  .ab-mk { position: absolute; width: 0; overflow: hidden; border-radius: 12px 18px 14px 10px / 14px 12px 16px 12px;
+    transform: rotate(-0.5deg); transform-origin: 0 50%; }
+  .ab-ink { height: 100%; border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,222,0,.62) 0%, rgba(255,214,0,.74) 100%); }
+  .ab-txt { position: relative; z-index: 1; }
+  .ab-hit { white-space: nowrap; }
+  .ab-link { color: #1F5FBF; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 7px; }
+  .ab-pill { margin-top: 42px; display: inline-flex; align-items: center; gap: 16px; height: 60px; padding: 0 28px 0 24px;
+    border-radius: 999px; background: #141418; }
+  .ab-dot { width: 14px; height: 14px; border-radius: 50%; background: #E41C38; }
+  .ab-out { font: 600 30px/1 'Inter', sans-serif; color: #F2F2F4; }
+  .ab-sep { width: 2px; height: 26px; background: rgba(255,255,255,.22); }
+  .ab-date { font: 500 30px/1 'Inter', sans-serif; color: #A9A9B2; }
+  .ab-shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 2;
+    background: linear-gradient(to top right, rgba(40,12,16,0) 38%, rgba(40,12,16,.12) 100%); }
+
+  /* layer 3: front (fastest): soft bokeh + vignette */
+  .ab-bok { position: absolute; border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,96,112,.22) 0%, rgba(255,96,112,.08) 42%, rgba(255,96,112,0) 70%); }
+  .ab-vig { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none;
+    background: radial-gradient(1400px 900px at 50% 50%, rgba(0,0,0,0) 62%, rgba(0,0,0,.42) 100%); }
+</style>
+<style id="stg-css">
+/* shared stage: graphics_src/stage/stage.css (STAGE.md) */
+.stg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none;
+  isolation: isolate; }
+.stg > i, .stg > div, .stg-cold > i { position: absolute; left: -80px; top: -60px; width: 2080px; height: 1200px;
+  display: block; }
+.stg-cold > i { left: 0; top: 0; }
+
+/* 1. the field: true brand red lit from the top-centre, falling to deep crimson (hue stays ~350, never brown) */
+.stg-field {
+  background: radial-gradient(1750px 1180px at 50% 36%,
+    #E0213C 0%, #D11A35 22%, #BC142D 44%, #A01025 64%, #840C1E 82%, #690918 100%); }
+
+/* 2. soft key light behind the content (brand-tinted, alpha <= .30; moved by stgDrive) */
+.stg-light {
+  background: radial-gradient(900px 520px at 50% 38%,
+    rgba(255,86,108,.22) 0%, rgba(255,72,96,.08) 50%, rgba(255,72,96,0) 78%); will-change: transform; }
+
+/* 3. the restaurant checker, tone-on-tone (90 px squares; a square corner sits on the frame centre),
+      ~22 % strength in the calm centre, full (still only ~8 % darker) at the edges */
+.stg-check {
+  background: repeating-conic-gradient(rgba(64,0,14,.08) 0 25%, rgba(64,0,14,0) 0 50%) 50px 60px / 180px 180px;
+  -webkit-mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%);
+          mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%); }
+
+/* 4. shade: the top edge and the lower third settle deeper, so the light sits behind the content */
+.stg-shade {
+  background: linear-gradient(180deg, rgba(48,0,10,.24) 0%, rgba(48,0,10,0) 22%, rgba(48,0,10,0) 56%,
+    rgba(48,0,10,.20) 80%, rgba(48,0,10,.32) 100%); }
+
+/* 5. cold variant (the world drains to grey; opacity 0..1 set by setTime). Charcoal #1b1d22 family, grey checker */
+.stg-cold { opacity: 0; }
+.stg-field-c {
+  background: radial-gradient(1750px 1180px at 50% 36%,
+    #2D2F35 0%, #25272C 24%, #1D1E23 46%, #16171B 68%, #101114 86%, #0C0D0F 100%); }
+.stg-light-c {
+  background: radial-gradient(900px 520px at 50% 38%, rgba(200,208,220,.07) 0%, rgba(200,208,220,0) 72%); }
+.stg-check-c {
+  background: repeating-conic-gradient(rgba(255,255,255,.026) 0 25%, rgba(255,255,255,0) 0 50%) 50px 60px / 180px 180px;
+  -webkit-mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%);
+          mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%); }
+
+/* 6. fine film grain (static texture; overlay keeps the hue) */
+.stg-grain { opacity: .10; mix-blend-mode: overlay; background-size: 240px 240px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 .6 .6 0 -.4 .6 .6 .6 0 -.4 .6 .6 .6 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+
+/* 7. edge vignette in deep crimson-black (works over the cold variant too) */
+.stg-vig {
+  background: radial-gradient(1560px 1000px at 50% 44%, rgba(26,0,6,0) 50%, rgba(26,0,6,.30) 78%,
+    rgba(26,0,6,.55) 100%); }
+.ab-wall, .ab-floorbox, .ab-glow, .ab-pool, .ab-contact, .ab-bok, .ab-vig { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="ab-layer" id="ab-bg">
+    <div class="stg" id="stg"><i class="stg-field"></i><i class="stg-light" id="stg-light"></i><i class="stg-check" id="stg-check"></i><i class="stg-shade"></i><i class="stg-grain"></i><i class="stg-vig"></i></div>
+    <div class="ab-wall"></div>
+    <div class="ab-floorbox"><div class="ab-floor"></div></div>
+    <div class="ab-glow"></div>
+    <div class="ab-pool"></div>
+    <div class="ab-contact"></div>
+  </div>
+
+  <div class="ab-layer" id="ab-cam">
+    <div id="ab-card">
+      <h1 class="ab-hl">Biglari’s Steak ’n Shake Could File For Bankruptcy As Early As This Coming Week</h1>
+      <div class="ab-by">By <b>Bibhu Pattnaik</b> · February 13, 2021</div>
+      <div class="ab-rule"></div>
+      <div class="ab-body" id="ab-body">
+        <div class="ab-marks" id="ab-marks"></div>
+        <p class="ab-txt">Steak ’n Shake is <span class="ab-hit" id="ab-hit">exploring a possible bankruptcy</span><br><span id="ab-rest">to handle its debt liabilities as COVID-19 continues to thrash the restaurant business, according to sources who spoke to <span class="ab-link">Bloomberg</span>.</span></p>
+      </div>
+      <div class="ab-pill"><span class="ab-dot"></span><span class="ab-out">Yahoo Finance · Benzinga</span><span class="ab-sep"></span><span class="ab-date">February 13, 2021</span></div>
+      <div class="ab-shade" id="ab-shade"></div>
+    </div>
+  </div>
+
+  <div class="ab-layer" id="ab-front">
+    <div class="ab-bok" style="left:20px;top:150px;width:200px;height:200px"></div>
+    <div class="ab-bok" style="left:1760px;top:90px;width:150px;height:150px"></div>
+    <div class="ab-bok" style="left:1700px;top:840px;width:230px;height:230px"></div>
+    <div class="ab-bok" style="left:60px;top:880px;width:170px;height:170px"></div>
+    <div class="ab-bok" style="left:1590px;top:10px;width:84px;height:84px"></div>
+    <div class="ab-bok" style="left:270px;top:16px;width:72px;height:72px"></div>
+    <div class="ab-bok" style="left:1830px;top:520px;width:104px;height:104px"></div>
+    <div class="ab-vig"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const DUR = 4.0;                 // raw 7.25 -> 11.25
+  const PT = [3.15];               // local s: "bankruptcy" (raw 10.40); landed at PT - 0.2 = raw 10.20
+  const LAND = PT[0] - 0.2;        // 2.95
+  const SWEEP = 0.8;               // marker starts at raw 9.40
+
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), bg = $('ab-bg'), cam = $('ab-cam'), front = $('ab-front');
+  const card = $('ab-card'), body = $('ab-body'), hit = $('ab-hit'), rest = $('ab-rest'), layer = $('ab-marks'),
+        shade = $('ab-shade');
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  function bez(x1, y1, x2, y2) {           // CSS cubic-bezier as a function of x
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sx = u => ((ax * u + bx) * u + cx) * u, sy = u => ((ay * u + by) * u + cy) * u;
+    return x => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let lo = 0, hi = 1, u = x;
+      for (let i = 0; i < 40; i++) { const v = sx(u); if (Math.abs(v - x) < 1e-7) break; if (v < x) lo = u; else hi = u; u = (lo + hi) / 2; }
+      return sy(u);
+    };
+  }
+  const eMove = bez(.65, 0, .35, 1);      // moves (ease-in-out)
+  const eOut = x => 1 - Math.pow(1 - clamp(x), 3);   // settle (ease-out)
+
+  function fit() { stage.style.transform = `scale(${innerWidth / 1920})`; }
+  addEventListener('resize', fit);
+  fit();
+
+  // marker geometry: the phrase's line boxes in the body's own (untransformed) px
+  let marks = null;
+  function measure() {
+    const S = stage.getBoundingClientRect().width / 1920 || 1;
+    const keepCam = cam.style.transform, keepCard = card.style.transform;
+    cam.style.transform = 'none';
+    card.style.transform = 'translate(-50%, -50%)';
+    const base = body.getBoundingClientRect();
+    const rects = Array.from(hit.getClientRects());
+    cam.style.transform = keepCam;
+    card.style.transform = keepCard;
+    layer.textContent = '';
+    let acc = 0;
+    marks = rects.map(r => {
+      const padX = 7, w = r.width / S + 2 * padX, h = r.height / S;
+      const el = document.createElement('div'), ink = document.createElement('div');
+      el.className = 'ab-mk';
+      ink.className = 'ab-ink';
+      el.style.left = ((r.left - base.left) / S - padX) + 'px';
+      el.style.top = ((r.top - base.top) / S + h * 0.17) + 'px';
+      el.style.height = (h * 0.76) + 'px';
+      ink.style.width = w + 'px';
+      el.appendChild(ink);
+      layer.appendChild(el);
+      const m = { el, w, from: acc };
+      acc += w;
+      return m;
+    });
+    marks.total = acc;
+  }
+
+  const sweep = t => eMove(clamp((t - (LAND - SWEEP)) / SWEEP));
+  const push = t => eMove(clamp((t + 1.5) / 7));   // ease-in-out spanning -1.5..5.5: no dead stop at either end
+
+  const stgL = document.getElementById('stg-light'), stgC = document.getElementById('stg-check');
+  function stgDrive(t) {                     // shared stage: one slow drift (20 s one way), never loops
+    const x = Math.min(Math.max(t / 20, 0), 1), k = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    stgL.style.transform = `translate3d(${(-30 + 60 * k).toFixed(2)}px, ${(8 * k).toFixed(2)}px, 0)`;
+    stgC.style.backgroundPosition = `${(50 + 16 * k).toFixed(2)}px ${(60 - 8 * k).toFixed(2)}px`;
+  }
+  function draw(t) {
+    stgDrive(t);
+    t = clamp(t, 0, DUR);
+    if (!marks) measure();
+
+    // camera: slow push-in (1.6 %) toward the marked line, slight drift
+    const p = (push(t) - push(0)) / (push(DUR) - push(0));
+    cam.style.transform = `translate(${-6 * p}px, ${-8 * p}px) scale(${1 + 0.016 * p})`;
+
+    // the card settles from a slight 3D tilt (flat by the time the marker lands)
+    const s = eOut((t + 0.35) / (LAND + 0.35));
+    const rx = lerp(8.5, 0.9, s), ry = lerp(6.8, 0.7, s), rz = lerp(-1.5, -0.2, s), ty = lerp(16, -4, s);
+    card.style.transform = `translate(-50%, -50%) translateY(${ty}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg)`;
+    shade.style.opacity = (1 - s).toFixed(3);
+
+    // parallax: background slower, front faster
+    bg.style.transform = `translate(${-8 * p}px, ${-4 * p}px) scale(${1 + 0.006 * p})`;
+    front.style.transform = `translate(${-40 * p}px, ${-20 * p}px)`;
+
+    // marker: left -> right over the phrase, soft leading edge while it moves (velocity smear, settles crisp)
+    const k = sweep(t), v = (sweep(t + 0.01) - sweep(t - 0.01)) / 0.02 * marks.total / 30;  // px per frame
+    const feather = Math.min(14, v * 0.35);
+    const len = k * marks.total;
+    for (const m of marks) {
+      const w = clamp(len - m.from, 0, m.w);
+      m.el.style.width = w + 'px';
+      const f = w < m.w ? feather : 0;
+      m.el.style.webkitMaskImage = f > 0.5 ? `linear-gradient(to left, transparent 0, #000 ${f.toFixed(1)}px)` : 'none';
+    }
+
+    // focus: once the phrase is marked, the rest of the paragraph steps back
+    const d = eMove(clamp((t - (LAND - 0.15)) / 0.6));
+    rest.style.opacity = lerp(1, 0.4, d).toFixed(3);
+  }
+
+  let driven = false;
+  window.setTime = t => { driven = true; draw(t); };
+  draw(0);
+
+  const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
+  window.renderReady = loaded
+    .then(() => Promise.all(['700 76px Newsreader', '400 56px Newsreader', '500 30px Inter', '600 30px Inter']
+      .map(f => document.fonts.load(f))))
+    .then(() => document.fonts.ready)
+    .then(() => { measure(); draw(0); });
+
+  // opened directly in a browser: loop by itself
+  window.renderReady.then(() => {
+    let t0 = null;
+    const loop = now => {
+      if (driven) return;
+      if (t0 === null) t0 = now;
+      draw(((now - t0) / 1000) % (DUR + 0.8));
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>

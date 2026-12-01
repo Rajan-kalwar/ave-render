@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="layout" content="full">
+<title>article-moneyloser</title>
+<!-- Biglari's "money loser" line: the real Fox News print page (2 Mar 2021, "Steak 'n Shake won't have servers, will
+     use self-service kiosks when dining rooms reopen") as a paper card on the shared red stage; the camera pushes in to
+     the quote and a YELLOW marker reads along with the voice. Same card/stage/marker as article-626 and
+     article-bankruptcy. Raw 155.16-163.88 (8.72 s, local t = raw - 155.16).
+     Voice: "He came to a blunt conclusion." 155.16 / "In his words" 157.28 / "simply put" 158.52 /
+     "the operation of dining rooms with table service" 159.38 / "was a money" 162.04 / "loser" 162.30.
+     The marker never runs ahead of a word: word-synced keyframes (local s, page-3x x) in KF below.
+     Crops: graphics_src/concepts/article-moneyloser/make_crops.py (fox3x.png = assets/web/shots/doc-fox-kiosks.png at
+     3x) -> crop-fox-moneyloser-head.png (logo in real colour, Print/Close painted out) + crop-fox-moneyloser-quote.png
+     (grayscale), both 0.95 of the 3x page, shown at 0.72 card px per 3x px (1:1 on screen at the end of the push). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Oswald:wght@600&display=block">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #690918; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+           background: #690918; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .ml-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+  /* layer 2: the camera + the article card (card-local px; 0.72 card px per 3x page px) */
+  #ml-cam { transform-origin: 0 0; perspective: 2400px; perspective-origin: 684.8px 453.6px; }
+  #ml-card { position: absolute; left: 0; top: 0; width: 1369.6px; height: 907.2px; padding: 42px 44px 40px;
+    transform-origin: 50% 50%; border-radius: 26px; overflow: hidden;
+    background: linear-gradient(180deg, #FDFBF8 0%, #F7F4EF 100%);
+    box-shadow: 0 60px 110px rgba(20,0,5,.42), 0 18px 40px rgba(40,0,8,.32); }
+  .ml-head { position: relative; width: 1281.6px; height: 561.6px; }
+  .ml-headimg { position: absolute; left: 0; top: 0; width: 1281.6px; height: 561.6px; display: block;
+    mix-blend-mode: multiply; }
+  .ml-hdim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: #FAF8F4; opacity: 0; }
+  .ml-rule { height: 2px; margin: 30px 0; background: rgba(15,15,18,.13); }
+  .ml-clip { position: relative; width: 1281.6px; height: 201.6px; }
+  .ml-marks { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 0; }
+  .ml-mk { position: absolute; width: 0; overflow: hidden; border-radius: 12px 18px 14px 10px / 14px 12px 16px 12px;
+    transform: rotate(-0.12deg); transform-origin: 0 50%; }
+  .ml-ink { height: 100%; border-radius: inherit;
+    background: linear-gradient(180deg, rgba(255,222,0,.62) 0%, rgba(255,214,0,.74) 100%); }
+  .ml-img { position: absolute; left: 0; top: 0; width: 1281.6px; height: 201.6px; display: block; z-index: 1;
+    mix-blend-mode: multiply; }
+  .ml-dim { position: absolute; left: 0; top: 0; z-index: 2; pointer-events: none; }
+  .ml-shade { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; z-index: 3;
+    background: linear-gradient(to top right, rgba(40,12,16,0) 38%, rgba(40,12,16,.12) 100%); }
+
+  /* layer 3: front: the source tag + credit on the red band (screen-anchored, tiny drift) */
+  .ml-tagb { position: absolute; left: 120px; top: 972px; background: #0F0F12; padding: 11px 18px 12px 22px;
+    box-shadow: 0 5px 16px rgba(20,0,5,.32); }
+  .ml-tagt { display: block; font: 600 36px/1 'Oswald', sans-serif; letter-spacing: .12em; color: #fff; white-space: nowrap; }
+  .ml-credit { position: absolute; right: 120px; top: 986px; font: 500 30px/1 'Inter', sans-serif; color: #F4D6DA;
+    white-space: nowrap; }
+</style>
+<style id="stg-css">
+/* shared stage: graphics_src/stage/stage.css (STAGE.md) */
+.stg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none;
+  isolation: isolate; }
+.stg > i, .stg > div, .stg-cold > i { position: absolute; left: -80px; top: -60px; width: 2080px; height: 1200px;
+  display: block; }
+.stg-cold > i { left: 0; top: 0; }
+.stg-field {
+  background: radial-gradient(1750px 1180px at 50% 36%,
+    #E0213C 0%, #D11A35 22%, #BC142D 44%, #A01025 64%, #840C1E 82%, #690918 100%); }
+.stg-light {
+  background: radial-gradient(900px 520px at 50% 38%,
+    rgba(255,86,108,.22) 0%, rgba(255,72,96,.08) 50%, rgba(255,72,96,0) 78%); will-change: transform; }
+.stg-check {
+  background: repeating-conic-gradient(rgba(64,0,14,.08) 0 25%, rgba(64,0,14,0) 0 50%) 50px 60px / 180px 180px;
+  -webkit-mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%);
+          mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%); }
+.stg-shade {
+  background: linear-gradient(180deg, rgba(48,0,10,.24) 0%, rgba(48,0,10,0) 22%, rgba(48,0,10,0) 56%,
+    rgba(48,0,10,.20) 80%, rgba(48,0,10,.32) 100%); }
+.stg-grain { opacity: .10; mix-blend-mode: overlay; background-size: 240px 240px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 .6 .6 0 -.4 .6 .6 .6 0 -.4 .6 .6 .6 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.stg-vig {
+  background: radial-gradient(1560px 1000px at 50% 44%, rgba(26,0,6,0) 50%, rgba(26,0,6,.30) 78%,
+    rgba(26,0,6,.55) 100%); }
+</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@600;700&family=Inter:wght@500;600&display=block">
+<style id="rf-css">
+/* REFSTYLE (scan/REFSTYLE.md), graphics_src/stage/apply_ref.py */
+html, body, #stage { background: #1a0508 !important; }
+.stg-field { background: radial-gradient(1400px 900px at 50% 42%, #5c1018 0%, #3a0a10 45%, #1a0508 100%); }
+.stg-light { background: radial-gradient(900px 560px at 50% 40%, rgba(150,28,44,.20) 0%, rgba(150,28,44,.06) 50%, rgba(150,28,44,0) 78%); }
+.stg-check { background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px) 0 0/64px 64px,
+    linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px) 0 0/64px 64px;
+  -webkit-mask-image: radial-gradient(1150px 720px at 50% 45%, #000 35%, rgba(0,0,0,.35) 75%, transparent 100%);
+          mask-image: radial-gradient(1150px 720px at 50% 45%, #000 35%, rgba(0,0,0,.35) 75%, transparent 100%); }
+.stg-shade { background: none; }
+.stg-grain { opacity: .06; }
+.stg-vig { background: radial-gradient(1500px 980px at 50% 46%, rgba(8,0,2,0) 48%, rgba(8,0,2,.38) 78%, rgba(8,0,2,.70) 100%); }
+.rf-cred { position: absolute; left: 0; bottom: 30px; width: 1920px; text-align: center; z-index: 60; pointer-events: none;
+  font: 500 18px/1 'Inter', sans-serif; letter-spacing: .02em; color: rgba(245,241,234,.5); white-space: nowrap; }
+#ml-card { overflow: hidden; }
+#ml-card::after { content: ''; position: absolute; left: 0; top: 0; right: 0; bottom: 0; border: 4px solid #F2B632;
+  border-radius: inherit; pointer-events: none; z-index: 40; }
+.ml-ink { background: linear-gradient(180deg, rgba(255,210,63,.80) 0%, rgba(255,210,63,.90) 100%) !important; }
+.ml-tagb { box-shadow: inset 6px 0 0 #F2B632, 0 6px 18px rgba(8,0,2,.40) !important; }
+.ml-tagt { font-weight: 700 !important; color: #F5F1EA !important; }
+.ml-credit { display: none !important; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="ml-smear" x="-5%" y="-10%" width="110%" height="120%"><feGaussianBlur id="ml-smear-b" stdDeviation="0 0"/></filter>
+</svg>
+<div id="stage">
+  <div class="ml-layer" id="ml-bg">
+    <div class="stg" id="stg"><i class="stg-field"></i><i class="stg-light" id="stg-light"></i><i class="stg-check" id="stg-check"></i><i class="stg-shade"></i><i class="stg-grain"></i><i class="stg-vig"></i></div>
+  </div>
+
+  <div class="ml-layer" id="ml-cam">
+    <div id="ml-card">
+      <div class="ml-head">
+        <img class="ml-headimg" id="ml-headimg" src="../../assets/3ba003b62225.png" width="1691" height="741" alt="">
+        <div class="ml-hdim" id="ml-hdim"></div>
+      </div>
+      <div class="ml-rule"></div>
+      <div class="ml-clip">
+        <div class="ml-marks">
+          <div class="ml-mk" id="ml-mk" style="left:11.52px;top:144px;height:38.88px"><div class="ml-ink" style="width:1086.48px"></div></div>
+        </div>
+        <img class="ml-img" id="ml-img" src="../../assets/b91e4f604644.png" width="1691" height="266" alt="">
+        <svg class="ml-dim" style="width:1281.6px;height:201.6px" viewBox="0 0 1281.6 201.6">
+          <defs>
+            <mask id="ml-dmask" maskUnits="userSpaceOnUse" x="0" y="0" width="1281.6" height="201.6">
+              <rect x="0" y="0" width="1281.6" height="201.6" fill="#fff"/>
+              <rect x="7.5" y="140" width="1094.5" height="46.9" rx="12" fill="#000"/>
+            </mask>
+          </defs>
+          <rect id="ml-dimr" x="0" y="0" width="1281.6" height="201.6" fill="#FAF8F4" mask="url(#ml-dmask)" opacity="0"/>
+        </svg>
+      </div>
+      <div class="ml-shade" id="ml-shade"></div>
+    </div>
+  </div>
+
+  <div class="ml-layer" id="ml-front">
+    <div class="ml-tagb"><span class="ml-tagt">FOX NEWS</span></div>
+    <div class="ml-credit">Source: Fox News</div>
+  </div>
+  <div class="rf-cred">Source: Fox News</div>
+</div>
+
+<script>
+(() => {
+  const DUR = 8.72;                  // raw 155.16 -> 163.88
+  const PT = [0, 2.12, 3.36, 7.14];  // local s: "blunt conclusion" 155.16, "In his words" 157.28, "simply put" 158.52, "loser" 162.30
+  const K = 0.72;                    // card px per 3x page px
+  const MX0 = 486;                   // marker left edge (page-3x x, just before the opening quote mark)
+  // marker leading edge, word-synced (local s, page-3x x): reaches each word's start on its onset, never earlier
+  const KF = [
+    [3.36, 486],   // "Simply   (158.52)
+    [3.80, 718],   // put,      done 158.96, waits through the breath
+    [4.22, 727],   // the       159.38
+    [4.36, 798],   // operation 159.52
+    [4.92, 985],   // of        160.08
+    [5.04, 1032],  // dining    160.20
+    [5.34, 1157],  // rooms     160.50
+    [5.62, 1276],  //           done 160.78
+    [5.72, 1282],  // with      160.88
+    [5.90, 1369],  // table     161.06
+    [6.14, 1473],  // service   161.30
+    [6.50, 1610],  //           done 161.66
+    [6.62, 1616],  // was       161.78
+    [6.76, 1704],  // a         161.92
+    [6.88, 1740],  // money     162.04
+    [7.06, 1866],  //           done
+    [7.20, 1995]   // loser,"   162.30 -> fully marked 162.36
+  ];
+  const CW = 1369.6, CH = 907.2;     // card size
+  const Z0 = 0.9, C0 = [960 - Z0 * CW / 2, 505 - Z0 * CH / 2];     // frame 0: whole card, centred a bit high
+  const Z1 = 1.3, C1 = [960 - Z1 * CW / 2, 44 - Z1 * 255.84];      // after the push: headline top at y 44, logo off the top
+  const FOC = [960, 789];            // slow drift zooms around the quote line
+
+  const $ = id => document.getElementById(id);
+  const stage = $('stage'), bg = $('ml-bg'), cam = $('ml-cam'), front = $('ml-front');
+  const card = $('ml-card'), shade = $('ml-shade'), dimr = $('ml-dimr'), hdim = $('ml-hdim');
+  const mk = $('ml-mk'), smearB = $('ml-smear-b');
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  function bez(x1, y1, x2, y2) {           // CSS cubic-bezier as a function of x
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sx = u => ((ax * u + bx) * u + cx) * u, sy = u => ((ay * u + by) * u + cy) * u;
+    return x => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let lo = 0, hi = 1, u = x;
+      for (let i = 0; i < 40; i++) { const v = sx(u); if (Math.abs(v - x) < 1e-7) break; if (v < x) lo = u; else hi = u; u = (lo + hi) / 2; }
+      return sy(u);
+    };
+  }
+  const eMove = bez(.65, 0, .35, 1);       // moves (ease-in-out)
+  const eOut = x => 1 - Math.pow(1 - clamp(x), 3);
+
+  // monotone cubic (Fritsch-Carlson) through the marker keyframes: smooth, never runs back, stops at the end
+  const edge = (() => {
+    const ts = KF.map(k => k[0]), xs = KF.map(k => k[1]), n = ts.length, h = [], d = [], m = [];
+    for (let i = 0; i < n - 1; i++) { h[i] = ts[i + 1] - ts[i]; d[i] = (xs[i + 1] - xs[i]) / h[i]; }
+    m[0] = d[0]; m[n - 1] = 0;
+    for (let i = 1; i < n - 1; i++) {
+      if (d[i - 1] * d[i] <= 0) { m[i] = 0; continue; }
+      const w1 = 2 * h[i] + h[i - 1], w2 = h[i] + 2 * h[i - 1];
+      m[i] = (w1 + w2) / (w1 / d[i - 1] + w2 / d[i]);
+    }
+    return t => {
+      if (t <= ts[0]) return xs[0];
+      if (t >= ts[n - 1]) return xs[n - 1];
+      let i = 0; while (t > ts[i + 1]) i++;
+      const u = (t - ts[i]) / h[i], u2 = u * u, u3 = u2 * u;
+      return (2 * u3 - 3 * u2 + 1) * xs[i] + (u3 - 2 * u2 + u) * h[i] * m[i]
+           + (-2 * u3 + 3 * u2) * xs[i + 1] + (u3 - u2) * h[i] * m[i + 1];
+    };
+  })();
+
+  function fit() { stage.style.transform = `scale(${innerWidth / 1920})`; }
+  addEventListener('resize', fit);
+  fit();
+
+  const pushK = t => eMove(clamp((t - 0.8) / 2.4));     // the push: local 0.8 -> 3.2 (before "simply put")
+  function camAt(t) {                                    // -> [cx, cy, z]
+    const k = pushK(t), dr = clamp(t / DUR);
+    let cx = lerp(C0[0], C1[0], k), cy = lerp(C0[1], C1[1], k), z = lerp(Z0, Z1, k);
+    const zd = 1 + 0.014 * dr;                           // slow drift: never a frozen frame
+    cx = FOC[0] + zd * (cx - FOC[0]) - 8 * dr; cy = FOC[1] + zd * (cy - FOC[1]);
+    return [cx, cy, z * zd];
+  }
+
+  const stgL = document.getElementById('stg-light'), stgC = document.getElementById('stg-check');
+  function stgDrive(t) {                     // shared stage: one slow drift (20 s one way), never loops
+    const x = Math.min(Math.max(t / 20, 0), 1), k = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    stgL.style.transform = `translate3d(${(-30 + 60 * k).toFixed(2)}px, ${(8 * k).toFixed(2)}px, 0)`;
+    stgC.style.backgroundPosition = `${(50 + 16 * k).toFixed(2)}px ${(60 - 8 * k).toFixed(2)}px`;
+  }
+  function draw(t) {
+    stgDrive(t);
+    t = clamp(t, 0, DUR);
+
+    // camera: push in to the quote, then a slow drift
+    const [cx, cy, z] = camAt(t);
+    cam.style.transform = `translate(${cx.toFixed(2)}px, ${cy.toFixed(2)}px) scale(${z.toFixed(5)})`;
+    // vertical smear while the push is fast (card centre speed, px per frame)
+    const a = camAt(t - 1 / 60), b = camAt(t + 1 / 60);
+    const v = Math.abs((b[1] + b[2] * CH / 2) - (a[1] + a[2] * CH / 2));
+    const sm = Math.min(2.5, v * 0.3);
+    if (sm > 0.6) { smearB.setAttribute('stdDeviation', `0 ${sm.toFixed(2)}`); cam.style.filter = 'url(#ml-smear)'; }
+    else cam.style.filter = 'none';
+
+    // the card settles from a slight 3D tilt (already 60 % settled on frame 0)
+    const s = eOut((t + 0.35) / 1.35);
+    const rx = lerp(8.5, 0.9, s), ry = lerp(6.8, 0.7, s), rz = lerp(-1.5, -0.2, s), ty = lerp(16, -4, s);
+    card.style.transform = `translateY(${ty.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) rotateZ(${rz.toFixed(3)}deg)`;
+    shade.style.opacity = (1 - s).toFixed(3);
+
+    // parallax: the stage moves less than the card, the front band barely
+    const pk = pushK(t), dr = clamp(t / DUR);
+    bg.style.transform = `translate(${(-10 * pk - 4 * dr).toFixed(2)}px, ${(-8 * pk).toFixed(2)}px) scale(${(1 + 0.01 * pk + 0.004 * dr).toFixed(5)})`;
+    front.style.transform = `translate(${(-5 * dr).toFixed(2)}px, 0)`;
+
+    // marker: the leading edge follows the voice word by word, soft edge only while moving
+    const x = edge(t), w = Math.max(0, (x - MX0) * K);
+    const vx = (edge(t + 0.01) - edge(t - 0.01)) / 0.02 * K / 30;            // card px per frame
+    const f = (t > KF[0][0] && t < KF[KF.length - 1][0]) ? Math.min(14, vx * 0.35) : 0;
+    mk.style.width = w.toFixed(2) + 'px';
+    mk.style.webkitMaskImage = f > 0.5 ? `linear-gradient(to left, transparent 0, #000 ${f.toFixed(1)}px)` : 'none';
+
+    // the rest of the page steps back while the quote is read
+    const dm = eMove(clamp((t - PT[2]) / 0.6));
+    dimr.setAttribute('opacity', (0.5 * dm).toFixed(3));
+    hdim.style.opacity = (0.42 * dm).toFixed(3);
+  }
+
+  let driven = false;
+  window.setTime = t => { driven = true; draw(t); };
+  draw(0);
+
+  const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
+  window.renderReady = loaded
+    .then(() => Promise.all([$('ml-img').decode().catch(() => {}), $('ml-headimg').decode().catch(() => {})]))
+    .then(() => Promise.all(['500 30px Inter', '600 36px Oswald'].map(f => document.fonts.load(f))))
+    .then(() => document.fonts.ready)
+    .then(() => { draw(0); });
+
+  // opened directly in a browser: loop by itself
+  window.renderReady.then(() => {
+    let t0 = null;
+    const loop = now => {
+      if (driven) return;
+      if (t0 === null) t0 = now;
+      draw(((now - t0) / 1000) % (DUR + 0.8));
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>

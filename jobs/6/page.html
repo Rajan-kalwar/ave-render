@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="layout" content="full">
+<title>intro-hook</title>
+<!-- Steak 'n Shake intro hook, raw 0.00-7.55 (t = raw). Voice: "In 2020, after 86 years of table service. /
+     Steak and Shake had to fire its servers and close its dining rooms."
+     Look: user's reference video (scan/ref) - flat premium cards, top pill, big condensed numbers; brand red #E41C38.
+     Footage (JPG sequences in ../assets/seq/intro-hook, made from assets/web/clips):
+       waitress / shakes / burger = Steak 'n Shake TV ads (steaknshaketv YouTube uploads, 2009)
+       drivethru = WTVO 13 May 2020, sign = WDTN 25 Mar 2019, store = Jack Son Documentaries 21 Jun 2019 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@500;600&display=block">
+<link rel="ave-asset" id="ih-seq-waitress" href="../../assets/9010ad12ec51">
+<link rel="ave-asset" id="ih-seq-shakes" href="../../assets/2c5ffd49aeed">
+<link rel="ave-asset" id="ih-seq-burger" href="../../assets/11bd62b1c398">
+<link rel="ave-asset" id="ih-seq-drivethru" href="../../assets/d4c0d0bae32c">
+<link rel="ave-asset" id="ih-seq-sign" href="../../assets/fcd94d784143">
+<link rel="ave-asset" id="ih-seq-store" href="../../assets/06b4bc713cc3">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #690918; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: hidden; transform-origin: 0 0;
+           background: #690918; font-family: 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  #ih-world, .ih-layer { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+
+  /* far: wall + back glow */
+  .ih-wall { position: absolute; left: -90px; top: -70px; width: 2100px; height: 1220px; }
+  .ih-wall-w { background: radial-gradient(1500px 1000px at 66% 48%, #2b0a11 0%, #1a070c 40%, #100a0c 70%, #0B0B0D 100%); }
+  .ih-wall-c { background: radial-gradient(1500px 1000px at 66% 48%, #1c1e23 0%, #131418 42%, #0e0f12 72%, #0B0B0D 100%); opacity: 0; }
+  .ih-glow { position: absolute; left: 600px; top: -80px; width: 1600px; height: 1200px;
+    background: radial-gradient(closest-side, rgba(228,28,56,.28) 0%, rgba(228,28,56,.11) 55%, rgba(228,28,56,0) 100%); }
+  .ih-glow-c { background: radial-gradient(closest-side, rgba(190,198,210,.10) 0%, rgba(190,198,210,.04) 55%, rgba(190,198,210,0) 100%); opacity: 0; }
+
+  /* mid: very faint red/white checker floor, floor light, bokeh */
+  .ih-floorbox { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; perspective: 900px;
+    perspective-origin: 960px 600px; }
+  .ih-floor { position: absolute; left: -1600px; top: 705px; width: 5120px; height: 900px; transform-origin: 50% 0;
+    transform: rotateX(78deg);
+    background: repeating-conic-gradient(rgba(228,28,56,.24) 0 25%, rgba(236,239,242,.07) 0 50%) 0 0 / 150px 150px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, rgba(0,0,0,.55) 40%, #000 100%); opacity: .5; }
+  .ih-pool { position: absolute; left: 900px; top: 820px; width: 1000px; height: 200px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(228,28,56,.20), rgba(228,28,56,0)); }
+  .ih-pool-c { background: radial-gradient(closest-side, rgba(205,210,220,.07), rgba(205,210,220,0)); opacity: 0; }
+  .ih-bokeh i { position: absolute; border-radius: 50%; background: rgba(228,28,56,.15); filter: blur(20px); }
+  .ih-vig { position: absolute; left: -60px; top: -60px; width: 2040px; height: 1200px; pointer-events: none;
+    background: radial-gradient(ellipse 1260px 880px at 52% 48%, rgba(0,0,0,0) 50%, rgba(0,0,0,.62) 100%); }
+
+  /* near: text column */
+  .ih-count { position: absolute; left: 150px; top: 290px; display: flex; font: 700 300px/1 'Oswald', sans-serif;
+    color: #F2F3F5; transform-origin: 0 0; }
+  .ih-dcol { position: relative; width: 156px; height: 1.2em; overflow: hidden;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%); }
+  .ih-strip { position: absolute; left: 0; top: 0; width: 100%; }
+  .ih-strip div { height: 1.2em; line-height: 1.2em; text-align: center; text-shadow: 0 8px 30px rgba(0,0,0,.45); }
+
+  .ih-ruler { position: absolute; left: 150px; top: 690px; width: 620px; height: 60px; }
+  .ih-rl-line { position: absolute; left: 0; top: 0; width: 620px; height: 2px; background: rgba(236,239,242,.22); }
+  .ih-rl-fill { position: absolute; left: 0; top: -1px; width: 0; height: 4px; background: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(40,0,8,.30); border-radius: 2px; }
+  .ih-rl-tick { position: absolute; top: -6px; width: 2px; height: 14px; background: rgba(236,239,242,.26); }
+  .ih-rl-dot { position: absolute; left: 0; top: -8px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
+    background: #FFFFFF; box-shadow: 0 0 0 4px #0F0F12; }
+  .ih-rl-lab { position: absolute; top: 22px; font: 600 30px/1 'Inter', sans-serif; color: #F4D6DA; letter-spacing: .04em; }
+
+  .ih-row86 { position: absolute; left: 150px; top: 455px; display: flex; align-items: baseline; gap: 30px; }
+  .ih-n86 { font: 700 280px/1 'Oswald', sans-serif; color: #0F0F12; text-shadow: none; }
+  .ih-years { font: 600 130px/1 'Oswald', sans-serif; color: #F2F3F5; letter-spacing: .02em; }
+  .ih-ots { position: absolute; left: 150px; top: 760px; font: 600 84px/1 'Oswald', sans-serif; letter-spacing: .02em;
+    color: #F2F3F5; white-space: nowrap; }
+  .ih-of { color: #F4D6DA; margin-right: .22em; }
+  .ih-ts { position: relative; display: inline-block; }
+  .ih-strike { position: absolute; left: -8px; right: -8px; top: calc(55% - 5px); height: 10px; background: #E41C38;
+    border-radius: 2px; transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 0 14px rgba(228,28,56,.35); }
+
+  /* near: clip cards */
+  .ih-cards { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; perspective: 2400px;
+    perspective-origin: 960px 540px; }
+  .ih-shadow { position: absolute; left: 980px; top: 815px; width: 840px; height: 90px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,.55), rgba(0,0,0,0)); filter: blur(10px); }
+  .ih-card { position: absolute; transform-origin: 50% 50%; border-radius: 14px;
+    box-shadow: 0 34px 70px rgba(0,0,0,.55), 0 10px 22px rgba(0,0,0,.35); }
+  .ih-clip { position: absolute; inset: 0; border-radius: 14px; overflow: hidden; background: #15161a; }
+  .ih-v { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ih-frame { position: absolute; inset: 0; border-radius: 14px; pointer-events: none;
+    box-shadow: inset 0 0 0 2px rgba(236,239,242,.52); }
+  .ih-sweep { position: absolute; top: -20%; left: 0; width: 34%; height: 140%; opacity: 0;
+    background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.20) 50%, rgba(255,255,255,0) 100%); }
+  .ih-hero { left: 1000px; top: 253.5px; width: 800px; height: 533px; z-index: 2; }
+  .ih-sat { width: 340px; height: 227px; z-index: 3; }
+  .ih-shk { left: 1520px; top: 136.5px; }
+  .ih-brg { left: 860px; top: 656.5px; }
+  .ih-n1 { left: 1000px; top: 253.5px; width: 800px; height: 533px; z-index: 5; opacity: 0; }
+  .ih-n2 { left: 1000px; top: 253.5px; width: 800px; height: 533px; z-index: 6; opacity: 0; }
+
+  /* CLOSED rubber stamp (rides on the front news card) */
+  .ih-hit { position: absolute; left: 50%; top: 50%; width: 900px; height: 520px; margin: -260px 0 0 -450px; opacity: 0;
+    background: radial-gradient(closest-side, rgba(228,28,56,.32), rgba(228,28,56,0)); pointer-events: none; }
+  .ih-stamp { position: absolute; left: 50%; top: 50%; width: 660px; height: 250px; margin: -125px 0 0 -330px;
+    transform-origin: 50% 50%; opacity: 0; filter: drop-shadow(0 6px 14px rgba(0,0,0,.35)); }
+  .ih-stamp-in { position: absolute; inset: 0; border: 12px solid #E41C38; border-radius: 22px;
+    background: rgba(255,250,246,.10); display: flex; align-items: center; justify-content: center;
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='640' height='246'><filter id='n' x='0' y='0' width='100%' height='100%'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' seed='7'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.6'/></filter><rect width='640' height='246' fill='black' filter='url(%23n)'/></svg>");
+    -webkit-mask-size: 100% 100%; }
+  .ih-stamp-in::before { content: ''; position: absolute; inset: 9px; border: 4px solid #E41C38; border-radius: 12px; }
+  .ih-stamp-in span { display: block; font: 700 190px/1 'Oswald', sans-serif; letter-spacing: .08em; padding-left: .08em;
+    color: #E41C38; white-space: nowrap; }
+
+  /* hud */
+  .ih-pill { position: absolute; left: 960px; top: 44px; height: 58px; padding: 0 28px; border-radius: 29px;
+    transform: translateX(-50%); display: flex; align-items: center; gap: 14px; white-space: nowrap;
+    background: #121214; border: 1.5px solid rgba(236,239,242,.14);
+    font: 600 26px/1 'Inter', sans-serif; letter-spacing: .16em; color: #EDEFF2; }
+  .ih-pill i, .ih-cred i { display: block; width: 12px; height: 12px; border-radius: 50%; background: #E41C38;
+    box-shadow: 0 0 12px rgba(228,28,56,.35); flex: none; }
+  .ih-pill b { font-weight: 600; color: #9AA0A8; }
+  .ih-cred { position: absolute; right: 80px; bottom: 48px; height: 52px; padding: 0 22px; border-radius: 26px;
+    display: flex; align-items: center; gap: 12px; white-space: nowrap; opacity: 0;
+    background: #121214; border: 1.5px solid rgba(236,239,242,.12);
+    font: 600 26px/1 'Inter', sans-serif; letter-spacing: .14em; color: #C9CDD3; }
+</style>
+<style id="stg-css">
+/* shared stage: graphics_src/stage/stage.css (STAGE.md) */
+.stg { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none;
+  isolation: isolate; }
+.stg > i, .stg > div, .stg-cold > i { position: absolute; left: -80px; top: -60px; width: 2080px; height: 1200px;
+  display: block; }
+.stg-cold > i { left: 0; top: 0; }
+
+/* 1. the field: true brand red lit from the top-centre, falling to deep crimson (hue stays ~350, never brown) */
+.stg-field {
+  background: radial-gradient(1750px 1180px at 50% 36%,
+    #E0213C 0%, #D11A35 22%, #BC142D 44%, #A01025 64%, #840C1E 82%, #690918 100%); }
+
+/* 2. soft key light behind the content (brand-tinted, alpha <= .30; moved by stgDrive) */
+.stg-light {
+  background: radial-gradient(900px 520px at 50% 38%,
+    rgba(255,86,108,.22) 0%, rgba(255,72,96,.08) 50%, rgba(255,72,96,0) 78%); will-change: transform; }
+
+/* 3. the restaurant checker, tone-on-tone (90 px squares; a square corner sits on the frame centre),
+      ~22 % strength in the calm centre, full (still only ~8 % darker) at the edges */
+.stg-check {
+  background: repeating-conic-gradient(rgba(64,0,14,.08) 0 25%, rgba(64,0,14,0) 0 50%) 50px 60px / 180px 180px;
+  -webkit-mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%);
+          mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%); }
+
+/* 4. shade: the top edge and the lower third settle deeper, so the light sits behind the content */
+.stg-shade {
+  background: linear-gradient(180deg, rgba(48,0,10,.24) 0%, rgba(48,0,10,0) 22%, rgba(48,0,10,0) 56%,
+    rgba(48,0,10,.20) 80%, rgba(48,0,10,.32) 100%); }
+
+/* 5. cold variant (the world drains to grey; opacity 0..1 set by setTime). Charcoal #1b1d22 family, grey checker */
+.stg-cold { opacity: 0; }
+.stg-field-c {
+  background: radial-gradient(1750px 1180px at 50% 36%,
+    #2D2F35 0%, #25272C 24%, #1D1E23 46%, #16171B 68%, #101114 86%, #0C0D0F 100%); }
+.stg-light-c {
+  background: radial-gradient(900px 520px at 50% 38%, rgba(200,208,220,.07) 0%, rgba(200,208,220,0) 72%); }
+.stg-check-c {
+  background: repeating-conic-gradient(rgba(255,255,255,.026) 0 25%, rgba(255,255,255,0) 0 50%) 50px 60px / 180px 180px;
+  -webkit-mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%);
+          mask-image: radial-gradient(1100px 700px at 50% 40%, rgba(0,0,0,.22) 0%, rgba(0,0,0,.5) 50%, #000 100%); }
+
+/* 6. fine film grain (static texture; overlay keeps the hue) */
+.stg-grain { opacity: .10; mix-blend-mode: overlay; background-size: 240px 240px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.6 .6 .6 0 -.4 .6 .6 .6 0 -.4 .6 .6 .6 0 -.4 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"); }
+
+/* 7. edge vignette in deep crimson-black (works over the cold variant too) */
+.stg-vig {
+  background: radial-gradient(1560px 1000px at 50% 44%, rgba(26,0,6,0) 50%, rgba(26,0,6,.30) 78%,
+    rgba(26,0,6,.55) 100%); }
+#ih-wall-w, #ih-wall-c, #ih-glow, #ih-glow-c, #ih-floor, #ih-pool, #ih-pool-c, #ih-bokeh, .ih-vig { display: none !important; }
+</style>
+</head>
+<body>
+<div id="stage">
+ <div id="ih-world">
+  <div class="ih-layer" id="ih-far">
+    <div class="stg" id="stg"><i class="stg-field"></i><i class="stg-light" id="stg-light"></i><i class="stg-check" id="stg-check"></i><i class="stg-shade"></i><div class="stg-cold" id="stg-cold"><i class="stg-field-c"></i><i class="stg-light-c"></i><i class="stg-check-c"></i></div><i class="stg-grain"></i><i class="stg-vig"></i></div>
+    <div class="ih-wall ih-wall-w" id="ih-wall-w"></div>
+    <div class="ih-wall ih-wall-c" id="ih-wall-c"></div>
+    <div class="ih-glow" id="ih-glow"></div>
+    <div class="ih-glow ih-glow-c" id="ih-glow-c"></div>
+  </div>
+  <div class="ih-layer" id="ih-mid">
+    <div class="ih-floorbox"><div class="ih-floor" id="ih-floor"></div></div>
+    <div class="ih-pool" id="ih-pool"></div>
+    <div class="ih-pool ih-pool-c" id="ih-pool-c"></div>
+    <div class="ih-bokeh" id="ih-bokeh">
+      <i style="left:230px;top:110px;width:180px;height:180px"></i>
+      <i style="left:1700px;top:60px;width:150px;height:150px"></i>
+      <i style="left:1080px;top:900px;width:220px;height:220px"></i>
+      <i style="left:520px;top:930px;width:120px;height:120px"></i>
+      <i style="left:1830px;top:560px;width:160px;height:160px"></i>
+    </div>
+  </div>
+  <div class="ih-vig"></div>
+  <div class="ih-layer" id="ih-near">
+    <div id="ih-text">
+      <div class="ih-count" id="ih-count"></div>
+      <div class="ih-ruler" id="ih-ruler">
+        <div class="ih-rl-line"></div>
+        <div id="ih-ticks"></div>
+        <div class="ih-rl-fill" id="ih-rl-fill"></div>
+        <div class="ih-rl-dot" id="ih-rl-dot"></div>
+        <div class="ih-rl-lab" style="left:0">1934</div>
+        <div class="ih-rl-lab" id="ih-rl-end" style="right:0">2020</div>
+      </div>
+      <div class="ih-row86" id="ih-row86">
+        <div class="ih-n86" id="ih-n86">86</div>
+        <div class="ih-years" id="ih-years">YEARS</div>
+      </div>
+      <div class="ih-ots" id="ih-ots"><span class="ih-of" id="ih-of">OF</span><span class="ih-ts" id="ih-ts">TABLE SERVICE<span class="ih-strike" id="ih-strike"></span></span></div>
+    </div>
+    <div class="ih-cards" id="ih-cards">
+      <div class="ih-shadow" id="ih-shadow"></div>
+      <div class="ih-card ih-hero" id="ih-hero">
+        <div class="ih-clip" id="ih-hero-clip"><img class="ih-v" id="ih-v-waitress" alt=""><div class="ih-sweep" id="ih-sw1"></div></div>
+        <div class="ih-frame" id="ih-hero-frame"></div>
+      </div>
+      <div class="ih-card ih-sat ih-shk" id="ih-shk">
+        <div class="ih-clip" id="ih-shk-clip"><img class="ih-v" id="ih-v-shakes" alt=""></div>
+        <div class="ih-frame"></div>
+      </div>
+      <div class="ih-card ih-sat ih-brg" id="ih-brg">
+        <div class="ih-clip" id="ih-brg-clip"><img class="ih-v" id="ih-v-burger" alt=""></div>
+        <div class="ih-frame"></div>
+      </div>
+      <div class="ih-card ih-n1" id="ih-n1">
+        <div class="ih-clip" id="ih-n1-clip"><img class="ih-v" id="ih-v-drivethru" alt=""></div>
+        <div class="ih-frame"></div>
+      </div>
+      <div class="ih-card ih-n2" id="ih-n2">
+        <div class="ih-clip" id="ih-n2-clip">
+          <img class="ih-v" id="ih-v-sign" alt="">
+          <img class="ih-v" id="ih-v-store" alt="" style="opacity:0">
+          <div class="ih-sweep" id="ih-sw2"></div>
+        </div>
+        <div class="ih-frame"></div>
+        <div class="ih-hit" id="ih-hit"></div>
+        <div class="ih-stamp" id="ih-stamp"><div class="ih-stamp-in"><span>CLOSED</span></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ih-layer" id="ih-hud">
+    <div class="ih-pill" id="ih-pill"><i></i>STEAK &rsquo;N SHAKE <b>&middot;</b> 2020</div>
+    <div class="ih-cred" id="ih-cred0"><i></i>STEAK &rsquo;N SHAKE TV ADS</div>
+    <div class="ih-cred" id="ih-cred1"><i></i>WTVO</div>
+    <div class="ih-cred" id="ih-cred2"><i></i>WDTN</div>
+    <div class="ih-cred" id="ih-cred3"><i></i>JACK SON DOCUMENTARIES</div>
+  </div>
+ </div>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const stage = $('stage');
+  const DUR = 7.55, FPS = 30;
+
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  function bez(x1, y1, x2, y2) {           // CSS cubic-bezier as a function of x
+    const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+    const cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+    const sx = u => ((ax * u + bx) * u + cx) * u, sy = u => ((ay * u + by) * u + cy) * u;
+    return x => {
+      if (x <= 0) return 0;
+      if (x >= 1) return 1;
+      let lo = 0, hi = 1, u = x;
+      for (let i = 0; i < 40; i++) { const v = sx(u); if (Math.abs(v - x) < 1e-7) break; if (v < x) lo = u; else hi = u; u = (lo + hi) / 2; }
+      return sy(u);
+    };
+  }
+  const eMove = bez(.65, 0, .35, 1);      // moves (ease-in-out)
+  const eArr = bez(.2, .8, .2, 1);        // arrivals (ease-out)
+  const eRoll = bez(.3, .1, .2, 1);       // odometer: spin up, long settle
+  const rgb = (a, b, k) => `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], k))).join(',')})`;
+  const RED = [228, 28, 56], RED_DIM = [142, 35, 51], WHITE = [242, 243, 245], COOL = [201, 205, 211],
+        GREY = [154, 160, 168], GREY_DIM = [118, 123, 131], PINK = [244, 214, 218], INK = [15, 15, 18];
+
+  function fit() { stage.style.transform = `scale(${innerWidth / 1920})`; }
+  addEventListener('resize', fit);
+  fit();
+
+  const stgL = document.getElementById('stg-light'), stgC = document.getElementById('stg-check');
+  function stgDrive(t) {                     // shared stage: one slow drift (20 s one way), never loops
+    const x = Math.min(Math.max(t / 20, 0), 1), k = x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    stgL.style.transform = `translate3d(${(-30 + 60 * k).toFixed(2)}px, ${(8 * k).toFixed(2)}px, 0)`;
+    stgC.style.backgroundPosition = `${(50 + 16 * k).toFixed(2)}px ${(60 - 8 * k).toFixed(2)}px`;
+  }
+  // ---- timing (graphic t = raw seconds); each point lands ~0.2 s before its word
+  const T = {
+    roll: [0.07, 0.45],          // "2020" said 0.24-0.78
+    glide: [0.82, 1.18],         // counter + ruler move up
+    n86: [1.04, 1.26],           // "86" onset 1.38
+    years: [1.50, 1.76],         // "years" 1.94
+    ots: [2.24, 2.50],           // "table" 2.70
+    focus: [2.40, 2.85],         // waitress card = table service
+    cold: [3.55, 4.20],          // "Steak and Shake had to..."
+    shkFall: [3.62, 4.12], brgFall: [3.78, 4.28],
+    waitFall: [4.40, 4.82], n1In: [4.22, 4.62],   // "fire" 4.74
+    strike: [4.52, 4.80],
+    n2In: [5.46, 5.82],          // "close" 6.00
+    stamp: [5.97, 6.15],         // impact on the vowel of "close" (6.16)
+    cut: 6.42,                   // "dining" 6.54
+  };
+
+  // ---- odometer
+  const count = $('ih-count'), cols = [], strips = [];
+  for (let c = 0; c < 4; c++) {
+    const col = document.createElement('div'); col.className = 'ih-dcol';
+    const st = document.createElement('div'); st.className = 'ih-strip';
+    for (let d = 0; d <= 10; d++) { const g = document.createElement('div'); g.textContent = d % 10; st.appendChild(g); }
+    col.appendChild(st); count.appendChild(col); cols.push(col); strips.push(st);
+  }
+  let CELL = 360, SHIFT = 0;
+  function measure() {
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = "700 300px Oswald";
+    let w = 0; for (let d = 0; d < 10; d++) w = Math.max(w, ctx.measureText(String(d)).width);
+    const m = ctx.measureText('0');
+    const aA = m.actualBoundingBoxAscent, fA = m.fontBoundingBoxAscent, fD = m.fontBoundingBoxDescent;
+    CELL = 360;
+    const base = (CELL - (fA + fD)) / 2 + fA;           // baseline inside the 1.2em line box
+    SHIFT = (CELL - aA) / 2 - (base - aA);              // centre the digit in its window
+    cols.forEach(c => c.style.width = Math.ceil(w + 2) + 'px');
+    // CLOSED: fit inside the inner border (<= 540 px) and centre the caps optically
+    const sp = document.querySelector('.ih-stamp-in span');
+    ctx.font = "700 190px Oswald";
+    const wC = ctx.measureText('CLOSED').width + 7 * .08 * 190;
+    const fs = wC > 540 ? 190 * 540 / wC : 190;
+    sp.style.fontSize = fs.toFixed(1) + 'px';
+    ctx.font = `700 ${fs.toFixed(1)}px Oswald`;
+    const mc = ctx.measureText('CLOSED');
+    const baseC = (fs - (mc.fontBoundingBoxAscent + mc.fontBoundingBoxDescent)) / 2 + mc.fontBoundingBoxAscent;
+    sp.style.transform = `translateY(${(fs / 2 - (baseC - mc.actualBoundingBoxAscent / 2)).toFixed(1)}px)`;
+  }
+  const YEAR = t => 1934 + 86 * eRoll(seg(t, T.roll[0], T.roll[1]));
+  function colPos(v, k) {                                // carry odometer: column k (0 = ones)
+    const p = Math.pow(10, k);
+    if (k === 0) return v % 10;
+    const lower = v % p;
+    return (Math.floor(v / p) % 10) + clamp(lower - (p - 1));
+  }
+
+  // ---- ruler ticks (decades)
+  const ticks = $('ih-ticks');
+  for (let y = 1940; y <= 2020; y += 10) {
+    const k = document.createElement('div'); k.className = 'ih-rl-tick'; k.style.left = ((y - 1934) / 86 * 620 - 1) + 'px';
+    ticks.appendChild(k);
+  }
+
+  // ---- frame sequences
+  const SEQ = {};
+  [['waitress', 145, 0], ['shakes', 124, 0], ['burger', 126, 0],
+   ['drivethru', 101, T.n1In[0]], ['sign', 32, T.n2In[0]], ['store', 36, T.cut]].forEach(([n, cnt, t0]) => {
+    SEQ[n] = { base: $('ih-seq-' + n).href.replace(/\/?$/, '/'), img: $('ih-v-' + n), cnt, t0, shown: -1 };
+  });
+  function show(n, t, list) {
+    const s = SEQ[n];
+    const f = Math.min(s.cnt - 1, Math.max(0, Math.round((t - s.t0) * FPS)));
+    if (f === s.shown) return;
+    s.shown = f;
+    s.img.src = s.base + String(f).padStart(4, '0') + '.jpg';
+    list.push(s.img.decode().catch(() => console.error('frame nahi mila: ' + s.img.src)));
+  }
+
+  // ---- card states (offsets from each card's base box)
+  const drift = t => t / DUR;
+  // picture drop-in (t < 0.6): the three ad cards fall in from above the frame one after another (stagger 0.10 s),
+  // weighty ease-out, slightly larger while high, extra tilt settles to the rest angle just after landing,
+  // their shadow tightens as they land. [start, land, fall px, x px, extra tilt deg]; all landed by 0.52 s.
+  const DROP = { hero: [-0.03, 0.31, 860, 0, 1.8], shk: [0.07, 0.42, 430, 24, -2.0], brg: [0.17, 0.52, 930, -30, 1.6] };
+  function drop(key, t) {
+    const [a, b, H, X, R] = DROP[key];
+    const e = eArr(seg(t, a, b)), r = eMove(seg(t, a + .4 * (b - a), b + .08));
+    return { x: X * (1 - e), y: -H * (1 - e), s: .10 * (1 - e), rz: R * (1 - r), k: 1 - e };
+  }
+  const cardShadow = k => `0 ${(34 + 80 * k).toFixed(1)}px ${(70 + 90 * k).toFixed(1)}px rgba(0,0,0,${(.55 - .22 * k).toFixed(3)}), ` +
+                          `0 ${(10 + 36 * k).toFixed(1)}px ${(22 + 40 * k).toFixed(1)}px rgba(0,0,0,${(.35 - .2 * k).toFixed(3)})`;
+  function stHero(t) {
+    const f = eMove(seg(t, ...T.focus)), u = seg(t, ...T.waitFall), e = eMove(u), d = drift(t), dr = drop('hero', t);
+    return { x: -12 * d + dr.x, y: -6 * d + 660 * e + dr.y, s: 1 + .035 * f + dr.s, rz: 7 * e + dr.rz, ry: -5 + 2 * d,
+             op: 1 - clamp((u - .3) / .55) };
+  }
+  function stShk(t) {
+    const u = seg(t, ...T.shkFall), e = eMove(u), d = drift(t), dr = drop('shk', t);
+    return { x: 10 * d - 40 * e + dr.x, y: -8 * d + 640 * e + dr.y, s: 1 + dr.s, rz: -3 - 12 * e + dr.rz, ry: -5 + 2 * d,
+             op: 1 - clamp((u - .25) / .6) };
+  }
+  function stBrg(t) {
+    const u = seg(t, ...T.brgFall), e = eMove(u), d = drift(t), dr = drop('brg', t);
+    return { x: -10 * d + 40 * e + dr.x, y: 8 * d + 460 * e + dr.y, s: 1 + dr.s, rz: 2.5 + 10 * e + dr.rz, ry: -5 + 2 * d,
+             op: 1 - clamp((u - .2) / .6) };
+  }
+  function stN1(t) {
+    const a = eArr(seg(t, ...T.n1In)), r = eMove(seg(t, T.n2In[0], T.n2In[1] + .04)), d = drift(t);
+    return { x: 640 * (1 - a) - 40 * r - 10 * d, y: 50 * (1 - a) - 32 * r - 5 * d, s: 1 - .06 * r,
+             rz: 3 * (1 - a), ry: -5 + 2 * d - 14 * (1 - a), op: clamp(a / .35) };
+  }
+  function stN2(t) {
+    const a = eArr(seg(t, ...T.n2In)), d = drift(t), ts = t - T.stamp[1];
+    const press = ts >= 0 ? Math.exp(-ts * 12) : 0;
+    return { x: 40 + 540 * (1 - a) - 16 * d, y: 34 + 300 * (1 - a) - 6 * d, s: 1 - .015 * press,
+             rz: 1.6 + 6 * (1 - a), ry: -5 + 2 * d, op: clamp(a / .3) };
+  }
+  const xf = s => `translate(${s.x.toFixed(2)}px, ${s.y.toFixed(2)}px) rotateY(${s.ry.toFixed(3)}deg) rotateZ(${s.rz.toFixed(3)}deg) scale(${s.s.toFixed(4)})`;
+  const smearOf = (fn, t) => {             // velocity blur, <= 5 px
+    const a = fn(t), b = fn(t - 1 / FPS);
+    const v = Math.hypot(a.x - b.x, a.y - b.y);
+    return v > 4 ? Math.min(5, v / 14) : 0;
+  };
+  function place(el, fn, t, extra = '') {
+    const s = fn(t), bl = smearOf(fn, t);
+    el.style.transform = xf(s);
+    el.style.opacity = s.op.toFixed(3);
+    el.style.filter = (bl ? `blur(${bl.toFixed(2)}px) ` : '') + extra;
+    el.style.visibility = s.op <= 0.001 ? 'hidden' : 'visible';
+    return s;
+  }
+
+  const els = {};
+  ['ih-world', 'ih-far', 'ih-mid', 'ih-near', 'ih-wall-w', 'ih-wall-c', 'ih-glow', 'ih-glow-c', 'ih-floor', 'ih-pool',
+   'ih-pool-c', 'ih-bokeh', 'ih-ruler', 'ih-rl-fill', 'ih-rl-dot', 'ih-rl-end', 'ih-n86', 'ih-years', 'ih-ots', 'ih-of',
+   'ih-ts', 'ih-strike', 'ih-row86', 'ih-hero', 'ih-hero-clip', 'ih-hero-frame', 'ih-shk', 'ih-shk-clip', 'ih-brg',
+   'ih-brg-clip', 'ih-n1', 'ih-n1-clip', 'ih-n2', 'ih-n2-clip', 'ih-v-sign', 'ih-v-store', 'ih-sw1', 'ih-sw2',
+   'ih-stamp', 'ih-hit', 'ih-shadow', 'ih-pill', 'ih-cred0', 'ih-cred1', 'ih-cred2', 'ih-cred3']
+    .forEach(id => els[id] = $(id));
+
+  function draw(t) {
+    const d = drift(t);
+    const cold = eMove(seg(t, ...T.cold));
+    stgDrive(t); document.getElementById('stg-cold').style.opacity = cold.toFixed(3);   // world drains to grey
+
+    // camera: 3-layer parallax + push-in <= 1.6 %, stamp shake
+    const ts = t - T.stamp[1];
+    const sh = ts >= 0 && ts < .5 ? Math.exp(-ts * 9) : 0;
+    const shx = 8 * sh * Math.sin(ts * 2 * Math.PI * 13), shy = 6 * sh * Math.cos(ts * 2 * Math.PI * 11);
+    els['ih-world'].style.transform = `translate(${shx.toFixed(2)}px, ${shy.toFixed(2)}px)`;
+    els['ih-far'].style.transform = `translate(${(-6 * d).toFixed(2)}px, ${(-2 * d).toFixed(2)}px) scale(${(1 + .004 * d).toFixed(4)})`;
+    els['ih-mid'].style.transform = `translate(${(-12 * d).toFixed(2)}px, ${(-3 * d).toFixed(2)}px) scale(${(1 + .008 * d).toFixed(4)})`;
+    els['ih-near'].style.transformOrigin = '960px 540px';
+    els['ih-near'].style.transform = `translate(${(-18 * d).toFixed(2)}px, ${(-5 * d).toFixed(2)}px) scale(${(1 + .016 * d).toFixed(4)})`;
+
+    // world turns cold
+    els['ih-wall-w'].style.opacity = (1 - cold).toFixed(3);
+    els['ih-wall-c'].style.opacity = cold.toFixed(3);
+    els['ih-glow'].style.opacity = lerp(1, .12, cold).toFixed(3);
+    els['ih-glow-c'].style.opacity = cold.toFixed(3);
+    els['ih-floor'].style.opacity = lerp(.5, .22, cold).toFixed(3);
+    els['ih-floor'].style.filter = `grayscale(${cold.toFixed(3)})`;
+    els['ih-floor'].style.backgroundPosition = `${(-26 * t).toFixed(2)}px ${(14 * t).toFixed(2)}px`;
+    els['ih-pool'].style.opacity = (1 - cold).toFixed(3);
+    els['ih-pool-c'].style.opacity = cold.toFixed(3);
+    els['ih-bokeh'].style.opacity = lerp(1, .22, cold).toFixed(3);
+    els['ih-bokeh'].style.transform = `translate(${(-10 * d).toFixed(2)}px, ${(-8 * d).toFixed(2)}px)`;
+
+    // odometer 1934 -> 2020
+    const v = YEAR(t), vp = YEAR(t - 1 / FPS);
+    for (let c = 0; c < 4; c++) {
+      const k = 3 - c;
+      const p = colPos(v, k), pp = colPos(vp, k);
+      let dv = Math.abs(p - pp); if (dv > 5) dv = 10 - dv;
+      strips[c].style.transform = `translateY(${(-p * CELL + SHIFT).toFixed(2)}px)`;
+      const bl = Math.min(6, dv * CELL / 60);
+      strips[c].style.filter = bl > .3 ? `blur(${bl.toFixed(2)}px)` : '';
+    }
+    const g = eMove(seg(t, ...T.glide));
+    count.style.transform = `translate(0px, ${(-170 * g).toFixed(2)}px) scale(${(1 - .28 * g).toFixed(4)})`;
+    count.style.color = rgb(WHITE, COOL, cold * .6);
+    const pr = (v - 1934) / 86;
+    els['ih-ruler'].style.transform = `translate(0px, ${(-295 * g).toFixed(2)}px)`;
+    els['ih-rl-fill'].style.width = (pr * 620).toFixed(2) + 'px';
+    els['ih-rl-dot'].style.left = (pr * 620).toFixed(2) + 'px';
+    const rc = rgb(WHITE, GREY_DIM, cold);
+    els['ih-rl-fill'].style.background = rc;
+    els['ih-rl-dot'].style.background = rc;
+    els['ih-rl-end'].style.color = rgb(PINK, WHITE, clamp((pr - .9) / .1) * (1 - cold * .5));
+
+    // 86 YEARS / OF TABLE SERVICE
+    const a86 = eArr(seg(t, ...T.n86)), a86p = eArr(seg(t - 1 / FPS, ...T.n86));
+    els['ih-n86'].style.opacity = clamp(a86 / .6).toFixed(3);
+    els['ih-n86'].style.transform = `translateY(${(56 * (1 - a86)).toFixed(2)}px)`;
+    els['ih-n86'].style.filter = Math.abs(a86 - a86p) * 56 > 4 ? `blur(${Math.min(4, Math.abs(a86 - a86p) * 56 / 14).toFixed(2)}px)` : '';
+    els['ih-n86'].style.color = rgb(INK, GREY_DIM, cold);
+    els['ih-n86'].style.textShadow = 'none';
+    const ay = eArr(seg(t, ...T.years));
+    els['ih-years'].style.opacity = clamp(ay / .6).toFixed(3);
+    els['ih-years'].style.transform = `translateX(${(-44 * (1 - ay)).toFixed(2)}px)`;
+    els['ih-years'].style.color = rgb(WHITE, COOL, cold);
+    const ao = eArr(seg(t, ...T.ots));
+    els['ih-ots'].style.opacity = clamp(ao / .6).toFixed(3);
+    els['ih-ots'].style.transform = `translateY(${(40 * (1 - ao)).toFixed(2)}px)`;
+    els['ih-of'].style.color = rgb(PINK, GREY_DIM, cold);
+    const sk = eMove(seg(t, ...T.strike));
+    els['ih-strike'].style.transform = `scaleX(${sk.toFixed(4)})`;
+    els['ih-ts'].style.color = sk > 0 ? rgb(COOL, GREY_DIM, sk) : rgb(WHITE, COOL, cold);
+
+    // cards
+    const gw = eMove(seg(t, 3.55, 4.10));
+    const foc = eMove(seg(t, ...T.focus)) * (1 - cold);
+    place(els['ih-hero'], stHero, t);
+    els['ih-hero-clip'].style.filter = `grayscale(${gw.toFixed(3)}) brightness(${(1 - .32 * gw).toFixed(3)})`;
+    els['ih-hero-frame'].style.boxShadow = `inset 0 0 0 ${(2 + 2 * foc).toFixed(2)}px rgba(255,255,255,${(.52 + .28 * foc).toFixed(3)})`;
+    const kH = drop('hero', t).k;
+    els['ih-hero'].style.boxShadow = `${cardShadow(kH)}, 0 34px 70px rgba(20,0,5,${(.30 * foc).toFixed(3)})`;
+    els['ih-shk'].style.boxShadow = cardShadow(drop('shk', t).k);
+    els['ih-brg'].style.boxShadow = cardShadow(drop('brg', t).k);
+    const dim = 1 - .28 * eMove(seg(t, ...T.focus));
+    place(els['ih-shk'], stShk, t);
+    place(els['ih-brg'], stBrg, t);
+    const satF = `grayscale(${gw.toFixed(3)}) brightness(${(dim * (1 - .3 * gw)).toFixed(3)})`;
+    els['ih-shk-clip'].style.filter = satF;
+    els['ih-brg-clip'].style.filter = satF;
+    // light sweep on the waitress card when "table service" is said
+    const s1 = seg(t, 2.45, 3.15);
+    els['ih-sw1'].style.opacity = (s1 > 0 && s1 < 1 ? Math.sin(s1 * Math.PI) : 0).toFixed(3);
+    els['ih-sw1'].style.transform = `translateX(${lerp(-120, 320, eMove(s1)).toFixed(1)}%) `;
+
+    const n1 = place(els['ih-n1'], stN1, t);
+    const r1 = eMove(seg(t, T.n2In[0], T.n2In[1] + .04));
+    els['ih-n1-clip'].style.filter = `saturate(.62) contrast(1.04) brightness(${(1 - .45 * r1).toFixed(3)})`;
+    place(els['ih-n2'], stN2, t);
+    const cutK = t >= T.cut ? 1 : 0, flash = t >= T.cut ? Math.max(0, 1 - (t - T.cut) / .22) : 0;
+    els['ih-v-store'].style.opacity = cutK;
+    els['ih-n2-clip'].style.filter = `saturate(.66) contrast(1.04) brightness(${(1 + .28 * flash).toFixed(3)})`;
+    const s2 = seg(t, 6.85, 7.50);
+    els['ih-sw2'].style.opacity = (s2 > 0 && s2 < 1 ? .9 * Math.sin(s2 * Math.PI) : 0).toFixed(3);
+    els['ih-sw2'].style.transform = `translateX(${lerp(-120, 320, eMove(s2)).toFixed(1)}%)`;
+    // contact shadow follows whichever card is in front
+    els['ih-shadow'].style.opacity = ((t < 4.3 ? 1 : lerp(.6, 1, n1.op)) * (1 - kH)).toFixed(3);
+    els['ih-shadow'].style.transform = `translate(${(-14 * d).toFixed(2)}px, 0px) scale(${(1 + .35 * kH).toFixed(4)})`;
+
+    // CLOSED stamp: drops from above the card, hits at 6.15 (camera shake), then keeps a slow drift
+    const us = seg(t, ...T.stamp), es = Math.pow(us, 2.3);
+    const after = Math.max(0, t - T.stamp[1]);
+    els['ih-stamp'].style.opacity = clamp(us / .4).toFixed(3);
+    els['ih-stamp'].style.transform = `rotate(${lerp(-15, -9, es).toFixed(3)}deg) scale(${(lerp(1.8, 1, es) + .012 * after).toFixed(4)})`;
+    els['ih-stamp'].style.filter = `drop-shadow(0 6px 14px rgba(0,0,0,.35))${us > 0 && us < 1 ? ` blur(${(5 * (1 - es)).toFixed(2)}px)` : ''}`;
+    els['ih-hit'].style.opacity = (ts >= 0 ? Math.exp(-ts * 6) : 0).toFixed(3);
+
+    // hud: pill drifts with the far layer; source credit follows the front card
+    els['ih-pill'].style.transform = `translate(calc(-50% + ${(-4 * d).toFixed(2)}px), 0px)`;
+    const credOp = [1 - seg(t, 4.30, 4.45), seg(t, 4.45, 4.60) * (1 - seg(t, 5.55, 5.68)),
+                    seg(t, 5.68, 5.82) * (1 - seg(t, T.cut - .02, T.cut + .08)), seg(t, T.cut + .08, T.cut + .22)];
+    credOp.forEach((o, i) => {
+      const e = els['ih-cred' + i];
+      e.style.opacity = o.toFixed(3);
+      e.style.transform = `translate(${(-4 * d).toFixed(2)}px, ${(10 * (1 - o)).toFixed(2)}px)`;
+    });
+  }
+
+  function render(t) {
+    draw(t);
+    const list = [];
+    ['waitress', 'shakes', 'burger', 'drivethru', 'sign', 'store'].forEach(n => show(n, t, list));
+    return list.length ? Promise.all(list) : null;
+  }
+
+  let driven = false;
+  window.setTime = t => { driven = true; return render(t); };
+  draw(0);
+
+  const loaded = new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
+  window.renderReady = loaded
+    .then(() => Promise.all(['700 300px Oswald', '600 130px Oswald', '600 84px Oswald', '600 26px Inter', '600 30px Inter']
+      .map(f => document.fonts.load(f))))
+    .then(() => document.fonts.ready)
+    .then(() => { measure(); return render(0); });
+
+  // opened directly in a browser: loop by itself
+  window.renderReady.then(() => {
+    let t0 = null;
+    const loop = now => {
+      if (driven) return;
+      if (t0 === null) t0 = now;
+      render(((now - t0) / 1000) % (DUR + 0.8));
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  });
+})();
+</script>
+</body>
+</html>
